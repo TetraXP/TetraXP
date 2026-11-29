@@ -21,4 +21,12 @@ pm ptx hero-tx4-m720.mp4 4.0 4.7 720:960:0:70
 pm pxp xp4-60-w960.mp4 2.9 2.4 450:600:255:0
 pm pst hero-xp3-m720.mp4 0 5 720:960:0:0
 python3 cards.py   # frames/music.svg + frames/scan.svg
+# archive strip: 22 works sampled evenly by date from tetraxp.com, thumbnails at 2x the strip height
+TX=${TETRAXP:-/home/tetra/code/tetraxp.com}; mkdir -p archive
+node -e '
+const a=require(process.argv[1]+"/src/data/works.json").slice().sort((x,y)=>x.date<y.date?-1:1), n=22, y=a.map(w=>w.year), fs=require("fs");
+const pick=[...Array(n)].map((_,i)=>a[Math.round(i*(a.length-1)/(n-1))]).map(w=>({slug:w.slug,title:w.title,year:w.year,w:w.width,h:w.height,md:decodeURIComponent(w.md.split("?")[0])}));
+fs.writeFileSync("archive/pick.json",JSON.stringify(pick)); fs.writeFileSync("archive/total.json",JSON.stringify({count:a.length,first:Math.min(...y),last:Math.max(...y)}));' "$TX"
+jq -r '.[]|"\(.slug)\t\(.md)"' archive/pick.json | while IFS=$'\t' read -r s p; do convert "$TX/public$p" -resize x240 -strip -quality 72 "archive/$s.jpg"; done
+python3 archive.py   # frames/archive.svg
 rm -f ov-*.png
