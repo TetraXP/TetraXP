@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 M=${MEDIA:-/home/tetra/code/xprmts-studio/public/assets/studio/media}
-node render.mjs
+node render.mjs hero,ptx,pxp,pst
 # Frames go out as PNGs and img2webp packs them with every frame a keyframe (-kmax 1): ffmpeg's
 # libwebp_anim and img2webp's default frame diffing both smear lossy frames into 8px blocks.
 mk(){ local n=$1 src=$2 ss=$3 d=$4 H=$5 cy=${6:-'(ih-oh)/2'}; local fo t; fo=$(python3 -c "print($d-0.4)"); t=$(mktemp -d)
@@ -12,8 +12,13 @@ mk(){ local n=$1 src=$2 ss=$3 d=$4 H=$5 cy=${6:-'(ih-oh)/2'}; local fo t; fo=$(p
   img2webp -loop 0 -d 50 -kmax 1 -lossy -q 52 -m 4 "$t"/f*.png -o "../frames/$n.webp" >/dev/null
   rm -rf "$t"; echo "$n $(du -k "../frames/$n.webp" | cut -f1)KB"; }
 mk hero tx4-door-60-w1600.mp4 0 4.5 540
-mk tx tx4-theater-60-w960.mp4 6.2 4.8 640 0
-mk xp xp4-60-w960.mp4 2.9 4.6 640
-mk st hero-xp3-1600.mp4 0 5 640
-cwebp -quiet -q 88 ov-scan.png -o ../frames/scan.webp
+# posters 540x720: name, source, start, seconds, crop (w:h:x:y in the source)
+pm(){ local n=$1 src=$2 ss=$3 d=$4 crop=$5; local fo t; fo=$(python3 -c "print($d-0.4)"); t=$(mktemp -d)
+  ffmpeg -v error -y -ss "$ss" -t "$d" -i "$M/$src" -i "ov-$n.png" -filter_complex "[0:v]fps=20,crop=$crop,scale=540:720:flags=lanczos,eq=saturation=1.08,fade=t=in:st=0:d=0.4,fade=t=out:st=$fo:d=0.4[v];[v][1:v]overlay=0:0" "$t/f%03d.png"
+  img2webp -loop 0 -d 50 -kmax 1 -lossy -q 55 -m 4 "$t"/f*.png -o "../frames/$n.webp" >/dev/null
+  rm -rf "$t"; echo "$n $(du -k "../frames/$n.webp" | cut -f1)KB"; }
+pm ptx hero-tx4-m720.mp4 4.0 4.7 720:960:0:70
+pm pxp xp4-60-w960.mp4 2.9 2.4 450:600:255:0
+pm pst hero-xp3-m720.mp4 0 5 720:960:0:0
+python3 cards.py   # frames/music.svg + frames/scan.svg
 rm -f ov-*.png

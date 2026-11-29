@@ -31,6 +31,19 @@ h1 em,h2 em{color:var(--acc)}
 #scan .in{width:560px}
 pre{position:absolute;right:64px;top:60px;width:540px;height:320px;margin:0;padding:22px 24px;box-sizing:border-box;border:1px solid rgb(246 243 238/.16);background:rgb(0 0 0/.45);font:400 14px/1.75 JBM,monospace;color:rgb(246 243 238/.78);white-space:pre;overflow:hidden}
 pre .k{color:#E63946}pre .d{color:rgb(246 243 238/.4)}
+
+/* posters 540x720 */
+.po{width:540px;height:720px}
+body[data-p=ptx] #ptx, body[data-p=pxp] #pxp, body[data-p=pst] #pst{display:block}
+.po .shade{background:linear-gradient(0deg,rgb(8 8 10/.97) 0%,rgb(8 8 10/.9) 30%,rgb(8 8 10/.35) 52%,rgb(8 8 10/0) 68%),linear-gradient(180deg,rgb(8 8 10/.7) 0%,rgb(8 8 10/0) 18%)}
+.po .num{position:absolute;left:40px;top:40px;font:500 15px/1 var(--mono);letter-spacing:.26em;color:var(--acc)}
+.po .site{position:absolute;right:40px;top:40px;font:500 15px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--bone)}
+.po .bot{position:absolute;left:40px;right:40px;bottom:40px}
+.po h3{font-family:var(--serif);font-weight:400;font-size:76px;line-height:.92;margin:0;letter-spacing:-.01em;font-variant-ligatures:no-common-ligatures;font-feature-settings:"liga" 0}
+.po h3 em{color:var(--acc)}
+.po .rule{height:1px;background:rgb(255 255 255/.22);margin:26px 0 18px}
+.po .row{display:flex;justify-content:space-between;font:500 14px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.po .row b{color:var(--bone);font-weight:500}
 </style>
 <body>
 <section class="p tx" id="hero" style="height:540px"><div class="shade"></div><i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
@@ -67,4 +80,14 @@ pre .k{color:#E63946}pre .d{color:rgb(246 243 238/.4)}
 {"t":"psi","skipped":<span class="k">true</span>}
 {"t":"done"}</pre>
  <div class="go" style="bottom:auto;top:-999px"></div></section>
+
+<section class="p po tx" id="ptx"><div class="shade"></div><i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+ <div class="num">01</div><div class="site">tetraxp.com</div>
+ <div class="bot"><h3>Opens<br>like a <em>film</em>.</h3><div class="rule"></div><div class="row"><span>The archive</span><b>Enter ↗</b></div></div></section>
+<section class="p po xs" id="pxp"><div class="shade"></div><i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+ <div class="num">02</div><div class="site">xprmts.com</div>
+ <div class="bot"><h3>Name the<br><em>feeling.</em></h3><div class="rule"></div><div class="row"><span>The prints</span><b>Collect ↗</b></div></div></section>
+<section class="p po xs" id="pst"><div class="shade"></div><i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+ <div class="num">03</div><div class="site">xprmts.studio</div>
+ <div class="bot"><h3>Built to be<br><em>remembered.</em></h3><div class="rule"></div><div class="row"><span>The studio</span><b>Visit ↗</b></div></div></section>
 </body>
