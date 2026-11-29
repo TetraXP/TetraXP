@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Geist+Mono:wght@400;500&family=Geist:wght@400&display=block" rel="stylesheet">
+<style>
+@font-face{font-family:IS;src:url(instrument-serif-normal-400.woff2)}
+@font-face{font-family:IS;font-style:italic;src:url(instrument-serif-italic-400.woff2)}
+@font-face{font-family:Inter;src:url(inter-normal-400-600.woff2);font-weight:400 600}
+@font-face{font-family:JBM;src:url(jetbrains-mono-normal-400.woff2)}
+html,body{margin:0;background:transparent}
+.p{position:relative;width:1280px;overflow:hidden;color:var(--bone);display:none}
+body[data-p=hero] #hero, body[data-p=tx] #tx, body[data-p=xp] #xp, body[data-p=st] #st, body[data-p=scan] #scan{display:block}
+.tx{--bone:#ece6da;--dim:rgb(236 230 218/.64);--acc:#ff5a1f;--serif:"Bodoni Moda",serif;--mono:"Geist Mono",monospace;--sans:Geist,sans-serif}
+.xs{--bone:#F6F3EE;--dim:rgb(246 243 238/.66);--acc:#E63946;--serif:IS,serif;--mono:JBM,monospace;--sans:Inter,sans-serif}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgb(8 8 10/.95) 0%,rgb(8 8 10/.88) 38%,rgb(8 8 10/.5) 58%,rgb(8 8 10/0) 80%),linear-gradient(0deg,rgb(8 8 10/.7) 0%,rgb(8 8 10/0) 30%),linear-gradient(180deg,rgb(8 8 10/.5) 0%,rgb(8 8 10/0) 22%)}
+.tick{position:absolute;width:18px;height:18px;border-color:rgb(255 255 255/.45);border-style:solid;border-width:0}
+.tl{top:22px;left:22px;border-top-width:1px;border-left-width:1px}.tr{top:22px;right:22px;border-top-width:1px;border-right-width:1px}
+.bl{bottom:22px;left:22px;border-bottom-width:1px;border-left-width:1px}.br{bottom:22px;right:22px;border-bottom-width:1px;border-right-width:1px}
+.in{position:absolute;left:72px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:640px}
+.lab{font:500 14px/1 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--dim);margin-bottom:26px}
+.lab b{color:var(--acc);font-weight:500}
+h1,h2{font-variant-ligatures:no-common-ligatures;font-feature-settings:"liga" 0,"dlig" 0;font-family:var(--serif);font-weight:400;margin:0;line-height:.98;letter-spacing:-.01em}
+.tx h1,.tx h2{font-variation-settings:"opsz" 11}
+h1{font-size:108px} h2{font-size:84px}
+h1 em,h2 em{color:var(--acc)}
+.sub{font:400 21px/1.5 var(--sans);color:var(--dim);margin-top:26px;max-width:520px}
+.foot{position:absolute;left:72px;bottom:46px;font:400 13px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.foot i{font-style:normal;color:var(--bone)}
+.go{position:absolute;right:72px;bottom:42px;font:500 14px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--bone);border:1px solid rgb(255 255 255/.4);padding:12px 18px;background:rgb(8 8 10/.35)}
+/* scan card: opaque */
+#scan{height:440px;background:#0A0A0B radial-gradient(ellipse 60% 90% at 85% 50%,rgb(230 57 70/.16),transparent 70%)}
+#scan .in{width:560px}
+pre{position:absolute;right:64px;top:60px;width:540px;height:320px;margin:0;padding:22px 24px;box-sizing:border-box;border:1px solid rgb(246 243 238/.16);background:rgb(0 0 0/.45);font:400 14px/1.75 JBM,monospace;color:rgb(246 243 238/.78);white-space:pre;overflow:hidden}
+pre .k{color:#E63946}pre .d{color:rgb(246 243 238/.4)}
+</style>
+<body>
+<section class="p tx" id="hero" style="height:540px"><div class="shade"></div><i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+ <div class="in"><div class="lab"><b>§ 00</b> &nbsp;—&nbsp; Tetra · New York</div><h1>At war<br>with <em>entropy</em>.</h1>
+ <div class="sub">Digital mixed-media collage, music, and the machines that hold them still long enough to look.</div></div>
+ <div class="foot">Artist <i>·</i> Musician <i>·</i> Engineer</div></section>
+
+<section class="p tx" id="tx" style="height:640px"><div class="shade"></div><i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+ <div class="in"><div class="lab"><b>01</b> &nbsp;—&nbsp; tetraxp.com</div><h2>An archive that<br>opens like a <em>film</em>.</h2>
+ <div class="sub">My life’s work and my music. Every work comes apart into its layers, and each layer plays its own part of the song.</div></div>
+ <div class="foot">314 works <i>·</i> 13 records <i>·</i> Next.js · WebGL</div><div class="go">Enter ↗</div></section>
+
+<section class="p xs" id="xp" style="height:640px"><div class="shade"></div><i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+ <div class="in"><div class="lab"><b>02</b> &nbsp;—&nbsp; xprmts.com</div><h2>Permanence in<br><em>temporary states.</em></h2>
+ <div class="sub">Archival prints of the collages. Every work is a compound of named emotions, from a periodic table of 75.</div></div>
+ <div class="foot">74 works <i>·</i> 75 emotions <i>·</i> Shopify · Workers</div><div class="go">Collect ↗</div></section>
+
+<section class="p xs" id="st" style="height:640px"><div class="shade"></div><i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+ <div class="in"><div class="lab"><b>03</b> &nbsp;—&nbsp; xprmts.studio</div><h2>Built to be<br><em>remembered.</em></h2>
+ <div class="sub">Identity, art, sites and the systems behind them. From the logo to the server.</div></div>
+ <div class="foot">Charlotte <i>·</i> No framework <i>·</i> No build step</div><div class="go">Visit ↗</div></section>
+
+<section class="p xs" id="scan"><i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+ <div class="in"><div class="lab"><b>04</b> &nbsp;—&nbsp; Open source</div><h2 style="font-size:72px">Type a website.<br><em>Watch it read.</em></h2>
+ <div class="sub" style="font-size:19px">The live scan behind xprmts.studio: a Cloudflare Worker that loads one homepage and streams what it measures. Layered SSRF defences, 37 tests.</div></div>
+<pre><span class="d">$ POST /api/scan  {"url":"iana.org"}</span>
+{"t":"step","name":"<span class="k">resolve</span>"}
+{"t":"step","name":"<span class="k">fetch</span>"}
+{"t":"step","name":"<span class="k">read</span>"}
+{"t":"html","checks":{"https":true,
+  "viewport":true,"tel_links":0,
+  "h1":1,"form_fields":0,"images":0,
+  "html_bytes":6253,"truncated":false}}
+{"t":"psi","skipped":<span class="k">true</span>}
+{"t":"done"}</pre>
+ <div class="go" style="bottom:auto;top:-999px"></div></section>
+</body>
