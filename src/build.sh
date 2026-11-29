@@ -21,6 +21,7 @@ pm ptx hero-tx4-m720.mp4 4.0 4.7 720:960:0:70
 pm pxp xp4-60-w960.mp4 2.9 2.4 450:600:255:0
 pm pst hero-xp3-m720.mp4 0 5 720:960:0:0
 python3 cards.py   # frames/music.svg + frames/scan.svg
+uv run --with fonttools --with brotli python tools.py   # frames/facts.svg + frames/fetch.svg
 # archive strip: 22 works sampled evenly by date from tetraxp.com, thumbnails at 2x the strip height
 TX=${TETRAXP:-/home/tetra/code/tetraxp.com}; mkdir -p archive
 node -e '

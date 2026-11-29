@@ -4,4 +4,6 @@
 
 <p><a href="https://tetraxp.com/music"><img src="frames/music.svg" width="50%" alt="Now playing: ULTRAMARINE by Tetra, produced by Joven."></a><a href="https://github.com/TetraXP/live-scan"><img src="frames/scan.svg" width="50%" alt="04, open source: live-scan. Type a website, watch it read."></a></p>
 
+<p><a href="https://github.com/TetraXP/facts"><img src="frames/facts.svg" width="50%" alt="04, open source: facts. Write each fact once, find every page that says something different."></a><a href="https://github.com/TetraXP/safe-fetch"><img src="frames/fetch.svg" width="50%" alt="04, open source: safe-fetch. Fetch a link a stranger typed, keep your doors shut."></a></p>
+
 <a href="https://tetraxp.com/art"><img src="frames/archive.svg" width="100%" alt="05, the archive: 314 works, 2020 to 2026, on a moving film strip."></a>
