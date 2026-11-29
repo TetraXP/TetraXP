@@ -1,4 +1,4 @@
-# Builds frames/scan.svg, facts.svg, fetch.svg: the three open-source banners (640x200). Same frame
+# Builds frames/live-scan.svg, facts-check.svg, safe-fetch.svg: the three open-source banners (640x200). Same frame
 # and type as the rest of the page, but each has its own work behind it and its own layout.
 # Works are cropped by the window only, never stretched. SMIL only, fonts cut to the characters used.
 #   uv run --with fonttools --with brotli --with pillow python banners.py
@@ -74,7 +74,7 @@ def scan():       # DROWNED IN MY ANGUISH: the eye reads a site, left to right, 
     b.t(30, 153, "iana.org", "m", 16, BONE(.6)); x = 138
     for i, l in enumerate(("secure", "fits a phone", "6 KB", "0.3 s")):
         b.body.append(f"<g>{pop(i, 4, T)}"); b.body.append(mark(x, 153, True)); b.t(x + 20, 153, l, "m", 16); b.body.append("</g>"); x += 20 + len(l) * 9.6 + 20
-    b.save("scan", "live-scan, open source: check any website in a second. iana.org: secure, fits a phone, 6 KB, done in 0.3 seconds. Over DROWNED IN MY ANGUISH by Tetra.")
+    b.save("live-scan", "live-scan, open source: check any website in a second. iana.org: secure, fits a phone, 6 KB, done in 0.3 seconds. Over DROWNED IN MY ANGUISH by Tetra.")
 
 
 def facts():      # The Truth Is So Clear: one true price, and the page that disagrees with it
@@ -87,7 +87,7 @@ def facts():      # The Truth Is So Clear: one true price, and the page that dis
     b.t(X + 10, 121, "the fact", "m", 17, "#ffb27a"); b.t(X + 150, 121, "price $18", "m", 17, "#ffb27a")
     b.body.append(f"<g>{pop(1, 2, T)}"); b.t(X + 10, 150, "faq.html", "m", 17); b.t(X + 150, 150, "price $15", "m", 17); b.body.append(mark(X + 262, 150, False)); b.t(X + 284, 150, "wrong", "m", 17, "#ff4d58"); b.body.append("</g>")
     b.body.append(f'<path d="M{X + 208} 144.500H{X + 246}" stroke="#ff4d58" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="60"><animate attributeName="stroke-dashoffset" values="0;60;60;0;0" keyTimes="0;.02;.3;.4;1" dur="{T}s" repeatCount="indefinite"/></path>')
-    b.save("facts", "facts, open source: find every page that's wrong. The fact says price $18; faq.html says $15, which is wrong. Over The Truth Is So Clear by Tetra.")
+    b.save("facts-check", "facts, open source: find every page that's wrong. The fact says price $18; faq.html says $15, which is wrong. Over The Truth Is So Clear by Tetra.")
 
 
 def fetch():      # Lonesome Corridors, centred: one link walks in, the rest are turned away
@@ -99,7 +99,7 @@ def fetch():      # Lonesome Corridors, centred: one link walks in, the rest are
     for i, (a, ok) in enumerate((("iana.org", True), ("127.0.0.1", False), ("2130706433", False), ("0x7f000001", False))):
         y = 62 + i * 30; b.body.append(f"<g>{pop(i, 4, T)}"); b.body.append(mark(398, y, ok)); b.t(420, y, a, "m", 16)
         b.t(610, y, "opened" if ok else "refused", "m", 16, "#F6F3EE" if ok else "#ff6b74", anchor="end"); b.body.append("</g>")
-    b.save("fetch", "safe-fetch, open source: open strange links safely. iana.org is opened; 127.0.0.1, 2130706433 and 0x7f000001 are refused. Over Lonesome Corridors by Tetra.")
+    b.save("safe-fetch", "safe-fetch, open source: open strange links safely. iana.org is opened; 127.0.0.1, 2130706433 and 0x7f000001 are refused. Over Lonesome Corridors by Tetra.")
 
 
 scan(); facts(); fetch()
