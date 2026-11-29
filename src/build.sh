@@ -30,4 +30,6 @@ const pick=[...Array(n)].map((_,i)=>a[Math.round(i*(a.length-1)/(n-1))]).map(w=>
 fs.writeFileSync("archive/pick.json",JSON.stringify(pick)); fs.writeFileSync("archive/total.json",JSON.stringify({count:a.length,first:Math.min(...y),last:Math.max(...y)}));' "$TX"
 jq -r '.[]|"\(.slug)\t\(.md)"' archive/pick.json | while IFS=$'\t' read -r s p; do convert "$TX/public$p" -resize x240 -strip -quality 72 "archive/$s.jpg"; done
 python3 archive.py   # frames/archive.svg
+# Repo link previews (social/*.png, uploaded by hand in each repo: Settings → Social preview):
+#   (cd src && uv run --with fonttools --with brotli python social.py)
 rm -f ov-*.png
