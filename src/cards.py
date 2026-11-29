@@ -46,6 +46,10 @@ for i,l in enumerate(lines):
     txt=html.escape(l)
     for k in ('resolve','fetch','read','done'):
         txt=txt.replace(f'&quot;{k}&quot;',f'&quot;<tspan fill="#E63946">{k}</tspan>&quot;')
+    if i==0:   # the prompt never leaves, so the window is never empty between loops
+        out.append(f'<text x="268" y="50" fill="{col}">{txt}</text>')
+        out.append(f'<rect x="{268+len(l)*7.5+5:.0f}" y="39" width="8" height="13" fill="#E63946"><animate attributeName="opacity" calcMode="discrete" values="1;0;1;0;1;0;1" keyTimes="0;.05;.1;.15;.93;.96;.99" dur="{T}s" repeatCount="indefinite"/></rect>')
+        continue
     out.append(f'<text x="268" y="{50+i*22}" fill="{col}" opacity="0">{txt}<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{a:.3f};{a+0.01:.3f};.93;1" dur="{T}s" repeatCount="indefinite"/></text>')
 ca=(0.5+len(lines)*0.9)/T
 scan=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="live-scan, open source: type a website, watch it read">
