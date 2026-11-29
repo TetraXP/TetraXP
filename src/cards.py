@@ -1,4 +1,4 @@
-# Builds frames/music.svg and frames/scan.svg: animated SVG cards (SMIL only, no script), fonts embedded as subsets.
+# Builds frames/music.svg (tools.py draws the open-source cards): animated SVG cards (SMIL only, no script), fonts embedded as subsets.
 import base64, json, html
 B=lambda p: base64.b64encode(open(p,'rb').read()).decode()
 F=lambda fam,f,style='normal': f"@font-face{{font-family:'{fam}';font-style:{style};src:url(data:font/woff2;base64,{B('svgfonts/'+f)}) format('woff2')}}"
@@ -37,34 +37,4 @@ music=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
 </svg>'''
 open('../frames/music.svg','w').write(music)
 
-# ---- scan: real NDJSON from a local run against iana.org
-lines=['$ scan iana.org','{"t":"step","name":"resolve"}','{"t":"step","name":"fetch"}','{"t":"step","name":"read"}','{"t":"html","https":true,"h1":1}','{"t":"done"}']
-T=9.0; out=[]
-for i,l in enumerate(lines):
-    a=(0.5+i*0.9)/T
-    col='rgb(246 243 238/.42)' if i==0 else 'rgb(246 243 238/.82)'
-    txt=html.escape(l)
-    for k in ('resolve','fetch','read','done'):
-        txt=txt.replace(f'&quot;{k}&quot;',f'&quot;<tspan fill="#E63946">{k}</tspan>&quot;')
-    if i==0:   # the prompt never leaves, so the window is never empty between loops
-        out.append(f'<text x="268" y="50" fill="{col}">{txt}</text>')
-        out.append(f'<rect x="{268+len(l)*7.5+5:.0f}" y="39" width="8" height="13" fill="#E63946"><animate attributeName="opacity" calcMode="discrete" values="1;0;1;0;1;0;1" keyTimes="0;.05;.1;.15;.93;.96;.99" dur="{T}s" repeatCount="indefinite"/></rect>')
-        continue
-    out.append(f'<text x="268" y="{50+i*22}" fill="{col}" opacity="0">{txt}<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{a:.3f};{a+0.01:.3f};.93;1" dur="{T}s" repeatCount="indefinite"/></text>')
-ca=(0.5+len(lines)*0.9)/T
-scan=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="live-scan, open source: type a website, watch it read">
-<style>{F('IS','iserif.woff2')}{F('IS','iserifi.woff2','italic')}{F('JBM','jbm.woff2')}
-text{{font-family:'JBM',monospace;font-size:12.5px}} .l{{font-size:11px;letter-spacing:.24em;fill:rgb(246 243 238/.6)}}</style>
-<defs><radialGradient id="r" cx=".85" cy=".5" r=".7"><stop offset="0" stop-color="#E63946" stop-opacity=".16"/><stop offset="1" stop-color="#E63946" stop-opacity="0"/></radialGradient></defs>
-<rect width="{W}" height="{H}" fill="#0A0A0B"/><rect width="{W}" height="{H}" fill="url(#r)"/>
-{ticks('rgb(246 243 238/.4)')}
-<text x="32" y="50" class="l"><tspan fill="#E63946">04</tspan>  —  OPEN SOURCE</text>
-<text x="30" y="100" font-family="IS,serif" font-size="40" fill="#F6F3EE" style="font-family:IS,serif;font-size:40px">Watch it</text>
-<text x="30" y="140" style="font-family:IS,serif;font-size:40px;font-style:italic" fill="#E63946">read.</text>
-<text x="32" y="186" class="l" style="font-size:10px;fill:#F6F3EE">LIVE-SCAN  ·  VIEW CODE ↗</text>
-<rect x="252.5" y="26.5" width="356" height="147" fill="rgb(0 0 0/.4)" stroke="rgb(246 243 238/.16)"/>
-{''.join(out)}
-<rect x="{268+len(lines[-1])*7.5+5:.0f}" y="{50+(len(lines)-1)*22-11}" width="8" height="13" fill="#E63946" opacity="0"><animate attributeName="opacity" values="0;0;1;0;1;0;1;0" keyTimes="0;{ca:.3f};{ca+.01:.3f};{ca+.06:.3f};{ca+.11:.3f};{ca+.16:.3f};.92;1" dur="{T}s" repeatCount="indefinite"/></rect>
-</svg>'''
-open('../frames/scan.svg','w').write(scan)
-print('ok', len(music)//1024, 'KB', len(scan)//1024, 'KB')
+print('ok', len(music)//1024, 'KB')

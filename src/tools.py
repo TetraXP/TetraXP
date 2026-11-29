@@ -1,7 +1,7 @@
-# Builds frames/facts.svg and frames/fetch.svg: two more open-source cards in the look of the
-# live-scan card that cards.py draws (640x200, SMIL only, no script). Fonts are cut down to the
-# characters used. The terminal lines are real output, shortened to fit the window: facts from
-# `facts check` in its example shop, safe-fetch from `node example.mjs`.
+# Builds frames/scan.svg, frames/facts.svg and frames/fetch.svg: the three open-source cards
+# (640x200, SMIL only, no script). Fonts are cut down to the characters used. The terminal lines are
+# real output, shortened to fit the window: live-scan's iana.org findings (as in its README hero),
+# facts from `facts check` in its example shop, safe-fetch from `node example.mjs`.
 #   uv run --with fonttools --with brotli python tools.py
 import html
 from toolkit import cut, glyph
@@ -16,7 +16,7 @@ def ticks(c):
         f"M{o} {o+s}V{o}H{o+s}", f"M{W-o-s} {o}H{W-o}V{o+s}", f"M{o} {H-o-s}V{H-o}H{o+s}", f"M{W-o-s} {H-o}H{W-o}V{H-o-s}"))
 
 
-def card(path, line1, accent, foot, lines, reds, alt, T=9.0):
+def card(path, num, line1, accent, foot, lines, reds, alt, T=9.0):
     """lines[0] is the prompt and never leaves. `reds` are words drawn in red wherever they appear."""
     out = []
     for i, l in enumerate(lines):
@@ -30,7 +30,7 @@ def card(path, line1, accent, foot, lines, reds, alt, T=9.0):
             continue
         out.append(f'<text x="268" y="{50+i*22}" fill="{BONE(.82)}" opacity="0" xml:space="preserve">{txt}<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{a:.3f};{a+0.01:.3f};.93;1" dur="{T}s" repeatCount="indefinite"/></text>')
     ca = (0.5 + len(lines) * 0.9) / T
-    label, footx = "04  —  OPEN SOURCE", f"{foot} · VIEW CODE"
+    label, footx = f"{num}  —  OPEN SOURCE", f"{foot} · VIEW CODE"
     mono = cut("m", set("".join(lines) + label + footx))
     face = lambda n, b, st="normal": f"@font-face{{font-family:'{n}';font-style:{st};src:url(data:font/woff2;base64,{b}) format('woff2')}}"
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{html.escape(alt)}">
@@ -39,7 +39,7 @@ text{{font-family:'JBM',monospace;font-size:12.5px}} .l{{font-size:11px;letter-s
 <defs><radialGradient id="r" cx=".85" cy=".5" r=".7"><stop offset="0" stop-color="#E63946" stop-opacity=".16"/><stop offset="1" stop-color="#E63946" stop-opacity="0"/></radialGradient></defs>
 <rect width="{W}" height="{H}" fill="#0A0A0B"/><rect width="{W}" height="{H}" fill="url(#r)"/>
 {ticks(BONE(.4))}
-<text x="32" y="50" class="l"><tspan fill="#E63946">04</tspan>  —  OPEN SOURCE</text>
+<text x="32" y="50" class="l"><tspan fill="#E63946">{num}</tspan>  —  OPEN SOURCE</text>
 <text x="30" y="100" fill="#F6F3EE" style="font-family:IS,serif;font-size:40px">{html.escape(line1)}</text>
 <text x="30" y="140" style="font-family:IS,serif;font-size:40px;font-style:italic" fill="#E63946">{html.escape(accent)}</text>
 <text x="32" y="186" class="l" style="font-size:10px;fill:#F6F3EE">{html.escape(footx)}</text>
@@ -52,17 +52,27 @@ text{{font-family:'JBM',monospace;font-size:12.5px}} .l{{font-size:11px;letter-s
     print(path, len(svg) // 1024, "KB")
 
 
-card("../frames/facts.svg", "Say it", "once.", "FACTS",
+card("../frames/scan.svg", "04", "Watch it", "read.", "LIVE-SCAN",
+     ["$ scan iana.org",
+      "https        yes",
+      "phone view   yes",
+      "title        35 characters",
+      "size         6,253 bytes",
+      "done in 0.32 s"],
+     ["yes", "done"],
+     "live-scan, open source: type a website, watch it read")
+
+card("../frames/facts.svg", "05", "Say it", "once.", "FACTS",
      ["$ facts check",
-      'starting-price  (facts.json says: "18")',
-      '  faq.html line 6 says "15"',
-      'support-phone  (says: "415 555 0134")',
-      '  about.html line 7 says "415.555.0100"',
+      'faq.html  "candles start at $15"',
+      '  but facts.json says "18"',
+      'about.html  "Phone: 415.555.0100"',
+      '  but facts.json says "415 555 0134"',
       "3 problems found. 6 statements agree."],
-     ['"15"', '"415.555.0100"', "3 problems"],
+     ["$15", "415.555.0100", "3 problems"],
      "facts, open source: write each fact once, find every page that says something different")
 
-card("../frames/fetch.svg", "Doors stay", "shut.", "SAFE-FETCH",
+card("../frames/fetch.svg", "06", "Doors stay", "shut.", "SAFE-FETCH",
      ["$ node example.mjs",
       "ok       200  https://www.iana.org/",
       "refused  127.0.0.1         invalid_url",
