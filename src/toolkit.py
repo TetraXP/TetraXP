@@ -17,8 +17,11 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 
 FONTS = os.environ.get("FONTS", os.path.dirname(os.path.abspath(__file__)))
+# "d" and "g" set the headlines of the profile banners: Inter (XPRMTS, as on ui.xprmts.com) and Geist
+# (tetraxp.com), both at weight 500. "s" and "i" are still what the tool README pictures below are drawn with.
 FILES = {"s": "instrument-serif-normal-400.woff2", "i": "instrument-serif-italic-400.woff2",
-         "m": "jetbrains-mono-normal-400.woff2"}
+         "m": "jetbrains-mono-normal-400.woff2", "d": "inter-normal-400-600.woff2", "g": "geist-latin.woff2"}
+PIN = {"d": {"wght": 500}, "g": {"wght": 500}}   # where a variable font is fixed before it is cut
 
 # one ground, one bone, one red; serif for the words, mono for the machine
 BG, BONE, RED = "#0A0A0B", "246 243 238", "#E63946"
@@ -135,6 +138,9 @@ class Card:
 def cut(font, chars):
     """The font reduced to `chars`, as base64 woff2. Stops if a character has no glyph."""
     f = TTFont(os.path.join(FONTS, FILES[font]))
+    if "fvar" in f:   # one plain face, drawn the same everywhere
+        from fontTools.varLib import instancer
+        f = instancer.instantiateVariableFont(f, {a.axisTag: PIN.get(font, {}).get(a.axisTag, a.defaultValue) for a in f["fvar"].axes})
     missing = sorted(c for c in chars if ord(c) not in f.getBestCmap() and c != " ")
     if missing:
         sys.exit(f"{FILES[font]} has no glyph for: {' '.join(missing)} (add it to DRAWN in toolkit.py or reword)")

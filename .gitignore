@@ -1,3 +1,5 @@
 src/ov-*.png
 src/prev-*
 src/archive/
+src/ui/
+preview.html

@@ -1,16 +1,14 @@
 <!doctype html><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.gstatic.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Geist+Mono:wght@400;500&family=Geist:wght@400&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&display=block" rel="stylesheet">
 <style>
-@font-face{font-family:IS;src:url(instrument-serif-normal-400.woff2)}
-@font-face{font-family:IS;font-style:italic;src:url(instrument-serif-italic-400.woff2)}
 @font-face{font-family:Inter;src:url(inter-normal-400-600.woff2);font-weight:400 600}
 @font-face{font-family:JBM;src:url(jetbrains-mono-normal-400.woff2)}
 html,body{margin:0;background:transparent}
 .p{position:relative;width:1280px;overflow:hidden;color:var(--bone);display:none}
-body[data-p=hero] #hero, body[data-p=tx] #tx, body[data-p=xp] #xp, body[data-p=st] #st, body[data-p=scan] #scan{display:block}
-.tx{--bone:#ece6da;--dim:rgb(236 230 218/.64);--acc:#ff5a1f;--serif:"Bodoni Moda",serif;--mono:"Geist Mono",monospace;--sans:Geist,sans-serif}
-.xs{--bone:#F6F3EE;--dim:rgb(246 243 238/.66);--acc:#E63946;--serif:IS,serif;--mono:JBM,monospace;--sans:Inter,sans-serif}
+body[data-p=hero] #hero, body[data-p=ui] #ui, body[data-p=tx] #tx, body[data-p=xp] #xp, body[data-p=st] #st, body[data-p=scan] #scan{display:block}
+.tx{--bone:#ece6da;--dim:rgb(236 230 218/.64);--acc:#ff5a1f;--mono:"Geist Mono",monospace;--sans:Geist,sans-serif}
+.xs{--bone:#F6F3EE;--dim:rgb(246 243 238/.66);--acc:#E63946;--mono:JBM,monospace;--sans:Inter,sans-serif}
 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgb(8 8 10/.95) 0%,rgb(8 8 10/.88) 38%,rgb(8 8 10/.5) 58%,rgb(8 8 10/0) 80%),linear-gradient(0deg,rgb(8 8 10/.7) 0%,rgb(8 8 10/0) 30%),linear-gradient(180deg,rgb(8 8 10/.5) 0%,rgb(8 8 10/0) 22%)}
 .tick{position:absolute;width:18px;height:18px;border-color:rgb(255 255 255/.45);border-style:solid;border-width:0}
 .tl{top:22px;left:22px;border-top-width:1px;border-left-width:1px}.tr{top:22px;right:22px;border-top-width:1px;border-right-width:1px}
@@ -18,14 +16,24 @@ body[data-p=hero] #hero, body[data-p=tx] #tx, body[data-p=xp] #xp, body[data-p=s
 .in{position:absolute;left:72px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:640px}
 .lab{font:500 14px/1 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--dim);margin-bottom:26px}
 .lab b{color:var(--acc);font-weight:500}
-h1,h2{font-variant-ligatures:no-common-ligatures;font-feature-settings:"liga" 0,"dlig" 0;font-family:var(--serif);font-weight:400;margin:0;line-height:.98;letter-spacing:-.01em}
-.tx h1,.tx h2{font-variation-settings:"opsz" 11}
-h1{font-size:108px} h2{font-size:84px}
-h1 em,h2 em{color:var(--acc)}
+/* headlines: the site's own sans, sentence case, set close. One word carries the site's color, upright. */
+h1,h2,h3{font-family:var(--sans);font-weight:500;font-synthesis:none;margin:0 0 0 -.04em;line-height:1.03;letter-spacing:-.038em}
+h1{font-size:96px} h2{font-size:72px}
+h1 em,h2 em,h3 em{font-style:normal;color:var(--acc)}
 .sub{font:400 21px/1.5 var(--sans);color:var(--dim);margin-top:26px;max-width:520px}
 .foot{position:absolute;left:72px;bottom:46px;font:400 13px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
 .foot i{font-style:normal;color:var(--bone)}
 .go{position:absolute;right:72px;bottom:42px;font:500 14px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--bone);border:1px solid rgb(255 255 255/.4);padding:12px 18px;background:rgb(8 8 10/.35)}
+/* XPRMTS UI: the real components from ui.xprmts.com (capture-ui.mjs), retuned by the page's own controls */
+.ui{--bone:#f4f4f5;--dim:rgb(244 244 245/.62);--acc:#9982ff;--mono:JBM,monospace;--sans:Inter,sans-serif;background:#020203}
+#ui .wall{position:absolute;right:46px;top:44px;width:724px}
+#ui .fade{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(0deg,#020203 12%,rgb(2 2 3/0))}
+#ui .in{width:420px;justify-content:flex-start;top:98px}
+#ui .lab{margin-bottom:22px}
+#ui h2{font-size:58px}
+#ui .dial{display:flex;gap:26px;margin:34px 0 0 -9px}
+#ui .dial img{height:68px;display:block}
+#ui .act{position:absolute;right:72px;bottom:46px;font:500 14px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--bone)}
 /* scan card: opaque */
 #scan{height:440px;background:#0A0A0B radial-gradient(ellipse 60% 90% at 85% 50%,rgb(230 57 70/.16),transparent 70%)}
 #scan .in{width:560px}
@@ -39,9 +47,7 @@ body[data-p=postertx] #postertx, body[data-p=pxp] #pxp, body[data-p=pst] #pst{di
 .po .num{position:absolute;left:40px;top:40px;font:500 15px/1 var(--mono);letter-spacing:.26em;color:var(--acc)}
 .po .site{position:absolute;right:40px;top:40px;font:500 15px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--bone)}
 .po .bot{position:absolute;left:40px;right:40px;bottom:40px}
-.po h3{font-family:var(--serif);font-weight:400;font-size:76px;line-height:.92;margin:0;letter-spacing:-.01em}
-.po.tx h3{font-variation-settings:"opsz" 11;font-size:68px;line-height:1;letter-spacing:0}
-.po h3 em{color:var(--acc)}
+.po h3{font-size:62px}
 .po .rule{height:1px;background:rgb(255 255 255/.22);margin:26px 0 18px}
 .po .row{display:flex;justify-content:space-between;font:500 14px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
 .po .row b{color:var(--bone);font-weight:500}
@@ -68,7 +74,7 @@ body[data-p=postertx] #postertx, body[data-p=pxp] #pxp, body[data-p=pst] #pst{di
  <div class="foot">Charlotte <i>·</i> No framework <i>·</i> No build step</div><div class="go">Visit ↗</div></section>
 
 <section class="p xs" id="scan"><i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
- <div class="in"><div class="lab"><b>04</b> &nbsp;—&nbsp; Open source</div><h2 style="font-size:72px">Type a website.<br><em>Watch it read.</em></h2>
+ <div class="in"><div class="lab"><b>04</b> &nbsp;—&nbsp; Open source</div><h2>Type a website.<br><em>Watch it read.</em></h2>
  <div class="sub" style="font-size:19px">The live scan behind xprmts.studio: a Cloudflare Worker that loads one homepage and streams what it measures. Layered SSRF defences, 37 tests.</div></div>
 <pre><span class="d">$ POST /api/scan  {"url":"iana.org"}</span>
 {"t":"step","name":"<span class="k">resolve</span>"}
@@ -81,6 +87,11 @@ body[data-p=postertx] #postertx, body[data-p=pxp] #pxp, body[data-p=pst] #pst{di
 {"t":"psi","skipped":<span class="k">true</span>}
 {"t":"done"}</pre>
  <div class="go" style="bottom:auto;top:-999px"></div></section>
+
+<section class="p ui" id="ui" style="height:540px"><img class="wall" id="uiwall" alt=""><div class="fade"></div><i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
+ <div class="in"><div class="lab"><b>04</b> &nbsp;—&nbsp; XPRMTS UI</div><h2>UI components<br>you tune <em>once.</em></h2>
+ <div class="dial"><img id="uicorners" alt=""><img id="uiaccent" alt=""></div></div>
+ <div class="foot"><span id="uicount">77</span> components <i>·</i> CSS + TypeScript <i>·</i> MIT</div><div class="act">View code ↗</div></section>
 
 <section class="p po tx" id="postertx"><div class="shade"></div><i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
  <div class="num">01</div><div class="site">tetraxp.com</div>
