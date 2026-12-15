@@ -31,7 +31,7 @@ pm pst poster-studio hero-xp3-m720.mp4 0 5 720:960:0:0
 node render-ui.mjs
 "$PY" pack.py ../frames/xprmts-ui.webp flat ui/states.json ui/f*.png; echo "xprmts-ui $(du -k ../frames/xprmts-ui.webp | cut -f1)KB"
 "$PY" cards.py     # frames/now-playing.svg
-"$PY" banners.py   # frames/scan-site.svg + facts-find.svg + fetch-safe.svg
+"$PY" banners.py   # frames/scan-site.svg
 # archive strip: 22 works sampled evenly by date from tetraxp.com, thumbnails at 2x the strip height
 mkdir -p archive
 node -e '
@@ -45,7 +45,7 @@ for w in json.load(open("archive/pick.json")):
     im = Image.open(sys.argv[1] + "/public" + w["md"]).convert("RGB")
     im.resize((round(im.width * 240 / im.height), 240), Image.LANCZOS).save(f"archive/{w['slug']}.jpg", quality=72, optimize=True)
 E
-"$PY" archive.py   # frames/archive-strip.svg
+"$PY" archive.py   # frames/archive-reel.svg
 # Repo link previews (social/*.png, uploaded by hand in each repo: Settings → Social preview):
 #   (cd src && uv run --with fonttools --with brotli python social.py)
 rm -f ov-*.png ui/f*.png ui/look.png

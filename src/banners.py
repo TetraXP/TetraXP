@@ -1,4 +1,4 @@
-# Builds frames/live-scan.svg, facts-check.svg, safe-fetch.svg: the three open-source banners (640x200). Same frame
+# Builds frames/scan-site.svg, the live-scan banner (640x200). The facts and safe-fetch banners are drawn here too but are off the profile. Same frame
 # and type as the rest of the page, but each has its own work behind it and its own layout.
 # Works are cropped by the window only, never stretched. SMIL only, fonts cut to the characters used.
 #   ~/.venvs/media/bin/python banners.py
@@ -111,4 +111,4 @@ def fetch():      # Lonesome Corridors, centred: one link walks in, the rest are
     b.save(NAMES[2], "safe-fetch, open source: open strange links safely. iana.org is opened; 127.0.0.1, 2130706433 and 0x7f000001 are refused. Over Lonesome Corridors by Tetra.")
 
 
-scan(); facts(); fetch()
+scan()   # facts() and fetch() still draw their banners; Tetra took both off the profile on Dec 15 2026

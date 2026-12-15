@@ -1,4 +1,4 @@
-# Builds frames/archive-strip.svg: a film strip of 22 works sampled evenly across the archive (2020 to now),
+# Builds frames/archive-reel.svg: a film strip of 22 works sampled evenly across the archive (2020 to now),
 # each at its true aspect ratio (never cropped), scrolling on a seamless SMIL loop. No script.
 # Inputs: archive/pick.json + archive/<slug>.jpg (made by build.sh from tetraxp.com thumbnails).
 import base64, json
@@ -32,12 +32,12 @@ text{{font-family:'GM',monospace}} .h{{font-size:11px;letter-spacing:.24em;fill:
 <g id="set">{one}<rect x="0" y="54" width="{setw}" height="7" fill="url(#sp)"/><rect x="0" y="220" width="{setw}" height="7" fill="url(#sp)"/></g>
 </defs>
 <rect width="{W}" height="{H}" fill="#08080a"/>
-<text x="32" y="30" class="h"><tspan fill="#ff5a1f">08</tspan>  —  THE ARCHIVE</text>
+<text x="32" y="30" class="h"><tspan fill="#ff5a1f">06</tspan>  —  THE ARCHIVE</text>
 <text x="{W-32}" y="30" class="h" text-anchor="end">{total['count']} WORKS  ·  {total['first']}–{total['last']}  ·  <tspan fill="#ece6da">ENTER ↗</tspan></text>
 <rect y="46" width="{W}" height="{H-46}" fill="#141418"/>
 <g><animateTransform attributeName="transform" type="translate" from="0 0" to="{-setw} 0" dur="{dur}s" repeatCount="indefinite"/>
 {''.join(f'<use href="#set" xlink:href="#set" x="{k*setw}"/>' for k in range(copies))}</g>
 <rect y="46" width="{W}" height="{H-46}" fill="url(#fade)"/>
 </svg>'''
-open('../frames/archive-strip.svg','w').write(svg)
-print('archive-strip.svg', len(svg)//1024, 'KB, set', setw, 'px, loop', dur, 's')
+open('../frames/archive-reel.svg','w').write(svg)
+print('archive-reel.svg', len(svg)//1024, 'KB, set', setw, 'px, loop', dur, 's')
