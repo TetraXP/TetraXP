@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
-# Rebuilds every picture in frames/. Run from this folder: capped ./build.sh
+# Legacy WebP posters and archive reel. Use profile.mjs for the current profile.
 # Needs ffmpeg, node (qa-kit Chromium) and ~/.venvs/media/bin/python with Pillow, fonttools and brotli.
-# The pictures carry new file names whenever their look changes: GitHub keeps serving the old file under
-# an old name. Change the name here and in ../README.md together.
 set -euo pipefail
 cd "$(dirname "$0")"
 M=${MEDIA:-/home/tetra/projects/xprmts-studio/public/assets/studio/media}
@@ -29,7 +27,6 @@ pm pst poster-studio hero-xp3-m720.mp4 0 5 720:960:0:0
 node render-ui.mjs
 "$PY" pack.py ../frames/xprmts-ui.webp flat ui/states.json ui/f*.png; echo "xprmts-ui $(du -k ../frames/xprmts-ui.webp | cut -f1)KB"
 "$PY" cards.py     # frames/now-playing.svg
-"$PY" banners.py   # frames/scan-site.svg
 # archive strip: 22 works sampled evenly by date from tetraxp.com, thumbnails at 2x the strip height
 mkdir -p archive
 node -e '

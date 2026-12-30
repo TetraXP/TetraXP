@@ -13,7 +13,7 @@ def ticks(c, s=28, o=28):
 
 
 def preview(repo, line1, accent, lines, reds):
-    label, foot = f"OPEN SOURCE  —  {repo.upper()}", f"github.com/TetraXP/{repo}"
+    label, foot = f"TETRA  /  {repo.upper()}", f"github.com/TetraXP/{repo}"
     mono = cut("m", set("".join(lines) + label + foot))
     face = lambda n, b, st="normal": f"@font-face{{font-family:'{n}';font-style:{st};src:url(data:font/woff2;base64,{b}) format('woff2')}}"
     bx, by, bw, lh, fs = 640, 150, 572, 54, 21
@@ -41,6 +41,6 @@ text{{font-family:'JBM',monospace;font-size:{fs}px}} .l{{font-size:19px;letter-s
 
 
 os.makedirs(OUT, exist_ok=True)
-for _f, repo, _n, line1, accent, _foot, lines, reds, _alt in TOOLS:
+for repo, line1, accent, lines, reds in TOOLS:
     open(f"{OUT}/{repo}.svg", "w").write(preview(repo, line1, accent, lines, reds))
-subprocess.run(["node", "render-social.mjs", OUT] + [t[1] for t in TOOLS], check=True)
+subprocess.run(["node", "render-social.mjs", OUT] + [t[0] for t in TOOLS], check=True)
