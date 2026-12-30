@@ -1,9 +1,43 @@
-<a href="https://tetraxp.com"><img src="frames/title.webp" width="100%" alt="TETRA. At war with entropy. Digital mixed-media collage, music, and the machines that hold them still long enough to look."></a>
+<a href="https://tetraxp.com/art"><img src="frames/sleeve.svg" width="100%" alt="TETRA. At war with entropy. A figure bursts into flame above blue water. Open the collage archive."></a>
 
-<p><a href="https://tetraxp.com"><img src="frames/poster-archive.webp" width="33.3%" alt="01, tetraxp.com: opens like a film. The archive of works and records."></a><a href="https://xprmts.com"><img src="frames/poster-prints.webp" width="33.3%" alt="02, xprmts.com: name the feeling. Archival prints of the collages."></a><a href="https://xprmts.studio"><img src="frames/poster-studio.webp" width="33.3%" alt="03, xprmts.studio: built to be remembered. The studio."></a></p>
+I’m John, an artist and infrastructure engineer from the Bronx. I started with [visual art](https://tetraxp.com/art) and got into [music](https://tetraxp.com/music) later. I make both as **TETRA**.
 
-<a href="https://github.com/XPRMTS/xprmts-ui"><img src="frames/xprmts-ui.webp" width="100%" alt="04, XPRMTS UI, open source: UI components you tune once. 77 components in CSS and TypeScript. The corners and the accent color change on every component at the same time."></a>
+I built [my archive](https://tetraxp.com/build) in Next.js and run it on Cloudflare Workers. When you skip to the last verse of a track, the player asks for just that part of the file using HTTP range requests. After each deploy, I run Playwright against the live site.
 
-<p><a href="https://tetraxp.com/music"><img src="frames/now-playing.svg" width="50%" alt="Now playing: ULTRAMARINE by Tetra, produced by Joven."></a><a href="https://github.com/TetraXP/live-scan"><img src="frames/scan-site.svg" width="50%" alt="05, live-scan, open source: check any website in a second. A real run on iana.org: secure, fits a phone, 6 KB, done in 0.3 seconds."></a></p>
+### Tools I built for XPRMTS
 
-<a href="https://tetraxp.com/art"><img src="frames/archive-reel.svg" width="100%" alt="06, the archive: 314 works, 2020 to 2026, on a moving film strip."></a>
+[**live-scan**](https://github.com/TetraXP/live-scan) streams homepage checks as they finish on [XPRMTS Studio](https://xprmts.studio). Each redirect gets a fresh destination check. The whole scan shares one eight-second deadline.
+
+[**facts**](https://github.com/TetraXP/facts) checks the templates in [my print shop](https://xprmts.com) for conflicting shipping times and return policies. If a page promises the wrong delivery window, the CLI points to the file and line to fix.
+
+[**XPRMTS UI**](https://github.com/XPRMTS/xprmts-ui) is my component library. The [uptime history](https://ui.xprmts.com/uptime-history) component keeps missing reports separate from days with zero downtime.
+
+<details>
+<summary>How missing days affect uptime</summary>
+
+Here’s the output of the [incident importer](https://github.com/XPRMTS/xprmts-ui/blob/main/docs/data.md#import-service-incidents) for a four-day sample.
+
+```json
+{
+  "start": "2024-02-28",
+  "services": [
+    {
+      "name": "Playback",
+      "minutes": [10, 25, null, 0]
+    }
+  ]
+}
+```
+
+The service was down for 10 minutes on day one and 25 on day two. Day three has no report (`null`). Day four was online all day (`0`). Only three days count, so 35 minutes down over 4,320 monitored minutes gives **99.19% uptime**.
+
+</details>
+
+<details>
+<summary>How I test XPRMTS UI</summary>
+
+<img src="frames/ci.svg" width="520" alt="A pull request, push to main, or manual run starts two jobs. Both run npm ci. One checks source and builds the library. The other builds the library and gallery, then runs browser tests.">
+
+The [GitHub Actions workflow](https://github.com/XPRMTS/xprmts-ui/blob/main/.github/workflows/ci.yml) runs two jobs in parallel. Both start with a clean install on Node.js 24. One checks the source and builds the library. The other builds the library and gallery, then runs the browser tests.
+
+</details>

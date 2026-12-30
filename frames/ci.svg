@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">XPRMTS UI continuous integration</title>
+  <desc id="desc">On a push to main, a pull request, or manual dispatch, both jobs install dependencies. One checks source and builds the library. The other builds the library and gallery and runs browser tests.</desc>
+  <path fill="#f4f0e6" d="M0 0H520V300H0z"/>
+  <g text-anchor="middle" fill="#171511">
+    <text x="260" y="40" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="25">Pull request, main push, or manual run</text>
+    <g stroke="#a53317" stroke-width="2.5" fill="none">
+      <path d="M260 53V68H130V92M260 68H390V92M123 85l7 7 7-7M383 85l7 7 7-7"/>
+      <path d="M130 131V148M123 141l7 7 7-7M390 131V148M383 141l7 7 7-7M130 184V201M123 194l7 7 7-7M390 184V201M383 194l7 7 7-7M390 237V254M383 247l7 7 7-7" transform="translate(0 -3)"/>
+    </g>
+    <g font-family="Arial, sans-serif" font-size="23">
+      <g font-family="Consolas, monospace" font-weight="bold">
+        <text x="130" y="119">npm ci</text>
+        <text x="390" y="119">npm ci</text>
+      </g>
+      <text x="130" y="172">Check source</text>
+      <text x="130" y="225">Build library</text>
+      <text x="390" y="172">Build library</text>
+      <text x="390" y="225">Build gallery</text>
+      <text x="390" y="277">Run browser tests</text>
+    </g>
+  </g>
+</svg>
