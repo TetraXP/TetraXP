@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 192" width="640" height="192" role="img">
+<title>TetraLatency / API latency tests</title>
+<style>
+text { font-family: Arial, Helvetica, sans-serif; fill: #faf9f6 }
+@media (prefers-reduced-motion: no-preference) { path {transform-origin: 0 166px;animation: sweep 3.2s ease-in-out infinite alternate} @keyframes sweep {to {transform: scaleY(.38)}} }
+</style>
+<rect width="100%" height="100%" fill="#09090b"/>
+<svg x="4" y="4" width="632" height="184" viewBox="0 0 632 184" overflow="hidden">
+<rect width="632" height="184" fill="#101014"/>
+<g stroke="#96f8b3" stroke-width="4"><path d="M376.0 166v-129.0" style="animation-delay:-0.000s"/>
+<path d="M384.4 166v-110.1" style="animation-delay:-0.088s"/>
+<path d="M392.8 166v-62.3" style="animation-delay:-0.176s"/>
+<path d="M401.2 166v-32.8" style="animation-delay:-0.264s"/>
+<path d="M409.6 166v-17.2" style="animation-delay:-0.352s"/>
+<path d="M418.0 166v-6.0" style="animation-delay:-0.440s"/>
+<path d="M426.4 166v-6.0" style="animation-delay:-0.528s"/>
+<path d="M434.8 166v-6.0" style="animation-delay:-0.616s"/>
+<path d="M443.2 166v-6.0" style="animation-delay:-0.704s"/>
+<path d="M451.6 166v-33.1" style="animation-delay:-0.792s"/>
+<path d="M460.0 166v-97.7" style="animation-delay:-0.880s"/>
+<path d="M468.4 166v-148.0" style="animation-delay:-0.968s"/>
+<path d="M476.8 166v-126.1" style="animation-delay:-1.056s"/>
+<path d="M485.2 166v-58.9" style="animation-delay:-1.144s"/>
+<path d="M493.6 166v-10.2" style="animation-delay:-1.232s"/>
+<path d="M502.0 166v-6.0" style="animation-delay:-1.320s"/>
+<path d="M510.4 166v-6.0" style="animation-delay:-1.408s"/>
+<path d="M518.8 166v-6.0" style="animation-delay:-1.496s"/>
+<path d="M527.2 166v-10.7" style="animation-delay:-1.584s"/>
+<path d="M535.6 166v-25.4" style="animation-delay:-1.672s"/>
+<path d="M544.0 166v-46.4" style="animation-delay:-1.760s"/>
+<path d="M552.4 166v-88.7" style="animation-delay:-1.848s"/>
+<path d="M560.8 166v-128.3" style="animation-delay:-1.936s"/>
+<path d="M569.2 166v-109.8" style="animation-delay:-2.024s"/>
+<path d="M577.6 166v-45.4" style="animation-delay:-2.112s"/>
+<path d="M586.0 166v-6.0" style="animation-delay:-2.200s"/>
+<path d="M594.4 166v-6.0" style="animation-delay:-2.288s"/>
+<path d="M602.8 166v-11.1" style="animation-delay:-2.376s"/>
+<path d="M611.2 166v-24.3" style="animation-delay:-2.464s"/>
+<path d="M619.6 166v-30.9" style="animation-delay:-2.552s"/>
+<path d="M628.0 166v-28.2" style="animation-delay:-2.640s"/>
+<path d="M636.4 166v-26.2" style="animation-delay:-2.728s"/></g>
+<text x="26" y="92" font-size="55" font-weight="700" letter-spacing="-3">TetraLatency</text>
+<text x="28" y="137" font-size="30" letter-spacing="-0.9" style="fill:#cccad0">API latency tests</text>
+</svg>
+</svg>

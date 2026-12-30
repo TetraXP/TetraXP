@@ -1,7 +1,4 @@
-# Builds frames/scan-site.svg, the live-scan banner (640x200). The facts and safe-fetch banners are drawn here too but are off the profile. Same frame
-# and type as the rest of the page, but each has its own work behind it and its own layout.
-# Works are cropped by the window only, never stretched. SMIL only, fonts cut to the characters used.
-#   ~/.venvs/media/bin/python banners.py
+# Legacy repository banners. Run from src/ with TETRAXP pointing to the archive.
 import base64, html, io, os
 from PIL import Image
 from toolkit import cut, glyph

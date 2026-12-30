@@ -1,4 +1,4 @@
-// Lays each recorded state (ui/, from capture-ui.mjs) into panels.html#ui and writes ui/f<nn>.png, 1280x540.
+// Render the gallery states recorded by capture-ui.mjs.
 import { open } from '/home/tetra/projects/qa-kit/index.mjs';
 import { readFileSync } from 'node:fs';
 const dir = process.cwd(), { states, count } = JSON.parse(readFileSync(`${dir}/ui/states.json`, 'utf8'));

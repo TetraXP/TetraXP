@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 192" width="640" height="192" role="img">
+<title>XPRMTS UI / TypeScript library</title>
+<style>
+text { font-family: Arial, Helvetica, sans-serif; fill: #faf9f6 }
+@media (prefers-reduced-motion: no-preference) { #dial {animation: turn 28s linear infinite} @keyframes turn {to {transform: rotate(360deg)}} }
+</style>
+<rect width="100%" height="100%" fill="#09090b"/>
+<svg x="4" y="4" width="632" height="184" viewBox="0 0 632 184" overflow="hidden">
+<rect width="632" height="184" fill="#101014"/>
+<g transform="translate(521 92)" fill="none"><g id="dial"><ellipse rx="103" ry="14" transform="rotate(0)" stroke="hsl(245,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="14.53" transform="rotate(3.46)" stroke="hsl(246,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="15.06" transform="rotate(6.92)" stroke="hsl(247,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="15.59" transform="rotate(10.379999999999999)" stroke="hsl(248,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="16.12" transform="rotate(13.84)" stroke="hsl(249,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="16.65" transform="rotate(17.3)" stroke="hsl(250,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="17.18" transform="rotate(20.759999999999998)" stroke="hsl(251,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="17.71" transform="rotate(24.22)" stroke="hsl(252,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="18.240000000000002" transform="rotate(27.68)" stroke="hsl(253,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="18.77" transform="rotate(31.14)" stroke="hsl(254,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="19.3" transform="rotate(34.6)" stroke="hsl(255,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="19.83" transform="rotate(38.06)" stroke="hsl(256,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="20.36" transform="rotate(41.519999999999996)" stroke="hsl(257,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="20.89" transform="rotate(44.98)" stroke="hsl(258,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="21.42" transform="rotate(48.44)" stroke="hsl(259,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="21.95" transform="rotate(51.9)" stroke="hsl(260,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="22.48" transform="rotate(55.36)" stroke="hsl(261,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="23.009999999999998" transform="rotate(58.82)" stroke="hsl(262,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="23.54" transform="rotate(62.28)" stroke="hsl(263,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="24.07" transform="rotate(65.74)" stroke="hsl(264,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="24.6" transform="rotate(69.2)" stroke="hsl(265,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="25.130000000000003" transform="rotate(72.66)" stroke="hsl(266,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="25.66" transform="rotate(76.12)" stroke="hsl(267,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="26.19" transform="rotate(79.58)" stroke="hsl(268,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="26.72" transform="rotate(83.03999999999999)" stroke="hsl(269,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="27.25" transform="rotate(86.5)" stroke="hsl(270,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="27.78" transform="rotate(89.96)" stroke="hsl(271,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="28.310000000000002" transform="rotate(93.42)" stroke="hsl(272,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="28.84" transform="rotate(96.88)" stroke="hsl(273,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="29.37" transform="rotate(100.34)" stroke="hsl(274,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="29.9" transform="rotate(103.8)" stroke="hsl(275,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="30.43" transform="rotate(107.26)" stroke="hsl(276,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="30.96" transform="rotate(110.72)" stroke="hsl(277,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="31.490000000000002" transform="rotate(114.17999999999999)" stroke="hsl(278,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="32.019999999999996" transform="rotate(117.64)" stroke="hsl(279,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="32.55" transform="rotate(121.1)" stroke="hsl(280,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="33.08" transform="rotate(124.56)" stroke="hsl(281,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="33.61" transform="rotate(128.02)" stroke="hsl(282,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="34.14" transform="rotate(131.48)" stroke="hsl(283,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="34.67" transform="rotate(134.94)" stroke="hsl(284,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="35.2" transform="rotate(138.4)" stroke="hsl(285,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="35.730000000000004" transform="rotate(141.85999999999999)" stroke="hsl(286,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="36.260000000000005" transform="rotate(145.32)" stroke="hsl(287,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="36.790000000000006" transform="rotate(148.78)" stroke="hsl(288,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="37.32" transform="rotate(152.24)" stroke="hsl(289,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="37.85" transform="rotate(155.7)" stroke="hsl(290,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="38.38" transform="rotate(159.16)" stroke="hsl(291,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="38.91" transform="rotate(162.62)" stroke="hsl(292,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="39.44" transform="rotate(166.07999999999998)" stroke="hsl(293,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="39.97" transform="rotate(169.54)" stroke="hsl(294,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="40.5" transform="rotate(173)" stroke="hsl(295,90%,78%)" opacity=".68"/>
+<ellipse rx="103" ry="41.03" transform="rotate(176.46)" stroke="hsl(296,90%,78%)" opacity=".68"/></g></g>
+<text x="26" y="92" font-size="55" font-weight="700" letter-spacing="-3">XPRMTS UI</text>
+<text x="28" y="137" font-size="30" letter-spacing="-0.9" style="fill:#cccad0">TypeScript library</text>
+</svg>
+</svg>

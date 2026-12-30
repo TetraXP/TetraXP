@@ -16,7 +16,6 @@ body[data-p=hero] #hero, body[data-p=ui] #ui, body[data-p=tx] #tx, body[data-p=x
 .in{position:absolute;left:72px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:640px}
 .lab{font:500 14px/1 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--dim);margin-bottom:26px}
 .lab b{color:var(--acc);font-weight:500}
-/* headlines: the site's own sans, sentence case, set close. One word carries the site's color, upright. */
 h1,h2,h3{font-family:var(--sans);font-weight:500;font-synthesis:none;margin:0 0 0 -.04em;line-height:1.03;letter-spacing:-.038em}
 h1{font-size:96px} h2{font-size:72px}
 h1 em,h2 em,h3 em{font-style:normal;color:var(--acc)}
@@ -24,7 +23,6 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--acc)}
 .foot{position:absolute;left:72px;bottom:46px;font:400 13px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
 .foot i{font-style:normal;color:var(--bone)}
 .go{position:absolute;right:72px;bottom:42px;font:500 14px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--bone);border:1px solid rgb(255 255 255/.4);padding:12px 18px;background:rgb(8 8 10/.35)}
-/* XPRMTS UI: the real components from ui.xprmts.com (capture-ui.mjs), retuned by the page's own controls */
 .ui{--bone:#f4f4f5;--dim:rgb(244 244 245/.62);--acc:#9982ff;--mono:JBM,monospace;--sans:Inter,sans-serif;background:#020203}
 #ui .wall{position:absolute;right:46px;top:44px;width:724px}
 #ui .fade{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(0deg,#020203 12%,rgb(2 2 3/0))}
@@ -34,13 +32,11 @@ h1 em,h2 em,h3 em{font-style:normal;color:var(--acc)}
 #ui .dial{display:flex;gap:26px;margin:34px 0 0 -9px}
 #ui .dial img{height:68px;display:block}
 #ui .act{position:absolute;right:72px;bottom:46px;font:500 14px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--bone)}
-/* scan card: opaque */
 #scan{height:440px;background:#0A0A0B radial-gradient(ellipse 60% 90% at 85% 50%,rgb(230 57 70/.16),transparent 70%)}
 #scan .in{width:560px}
 pre{position:absolute;right:64px;top:60px;width:540px;height:320px;margin:0;padding:22px 24px;box-sizing:border-box;border:1px solid rgb(246 243 238/.16);background:rgb(0 0 0/.45);font:400 14px/1.75 JBM,monospace;color:rgb(246 243 238/.78);white-space:pre;overflow:hidden}
 pre .k{color:#E63946}pre .d{color:rgb(246 243 238/.4)}
 
-/* posters 540x720 */
 .po{width:540px;height:720px}
 body[data-p=postertx] #postertx, body[data-p=pxp] #pxp, body[data-p=pst] #pst{display:block}
 .po .shade{background:linear-gradient(0deg,rgb(8 8 10/.97) 0%,rgb(8 8 10/.9) 30%,rgb(8 8 10/.35) 52%,rgb(8 8 10/0) 68%),linear-gradient(180deg,rgb(8 8 10/.7) 0%,rgb(8 8 10/0) 18%)}

@@ -1,8 +1,5 @@
-# Packs PNG frames into an animated WebP that loops for ever (this machine has no img2webp).
-#   python pack.py <out.webp> <quality> <frame.png>...            every frame a keyframe, 50 ms each
-#   python pack.py <out.webp> flat <states.json> <frame.png>...   flat interface frames: lossless, only what
-#                                                                  changed is stored, timing from states.json
-# Video frames are keyframes only (kmax=1): libwebp's lossy frame diffing smears them into 8px blocks.
+# pack.py OUT.webp QUALITY FRAME.png... | OUT.webp flat states.json FRAME.png...
+# Use full keyframes to prevent block artifacts in lossy WebP loops.
 import json, sys
 from PIL import Image
 

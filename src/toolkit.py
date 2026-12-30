@@ -1,29 +1,13 @@
-# The house look for tool READMEs, in one place. Each tool's media/build.py imports this and
-# only supplies words and numbers, so every tool page reads as one family.
-#
-#   uv run --with fonttools --with brotli python media/build.py     (from inside a tool's repo)
-#
-# Pictures are SVG animated with SMIL only (no script). Fonts are embedded as subsets holding exactly
-# the characters a picture uses, so GitHub draws them the same on every machine. Characters the
-# fonts lack (✓ ✕ → ↗) are drawn as shapes in the cell the character would fill.
-#
-# Four pictures:
-#   hero(...)      the name, two big lines, and a terminal that plays a real run
-#   steps(...)     three panels that light up in turn: how it works
-#   rows(...)      a numbered list where each row's example is struck out or ticked
-#   terminal(...)  just the terminal, for output worth showing on its own
+# Shared SVG primitives for repository previews.
 import base64, html, io, os, sys
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
 FONTS = os.environ.get("FONTS", os.path.dirname(os.path.abspath(__file__)))
-# "d" and "g" set the headlines of the profile banners: Inter (XPRMTS, as on ui.xprmts.com) and Geist
-# (tetraxp.com), both at weight 500. "s" and "i" are still what the tool README pictures below are drawn with.
 FILES = {"s": "instrument-serif-normal-400.woff2", "i": "instrument-serif-italic-400.woff2",
          "m": "jetbrains-mono-normal-400.woff2", "d": "inter-normal-400-600.woff2", "g": "geist-latin.woff2"}
-PIN = {"d": {"wght": 500}, "g": {"wght": 500}}   # where a variable font is fixed before it is cut
+PIN = {"d": {"wght": 500}, "g": {"wght": 500}}
 
-# one ground, one bone, one red; serif for the words, mono for the machine
 BG, BONE, RED = "#0A0A0B", "246 243 238", "#E63946"
 W = 720
 DRAWN = "✓✕→↗"
@@ -138,7 +122,7 @@ class Card:
 def cut(font, chars):
     """The font reduced to `chars`, as base64 woff2. Stops if a character has no glyph."""
     f = TTFont(os.path.join(FONTS, FILES[font]))
-    if "fvar" in f:   # one plain face, drawn the same everywhere
+    if "fvar" in f:
         from fontTools.varLib import instancer
         f = instancer.instantiateVariableFont(f, {a.axisTag: PIN.get(font, {}).get(a.axisTag, a.defaultValue) for a in f["fvar"].axes})
     missing = sorted(c for c in chars if ord(c) not in f.getBestCmap() and c != " ")
@@ -156,7 +140,7 @@ def write(path, card):
     print(f"{os.path.basename(path)} {len(data) // 1024} KB")
 
 
-# ---------------------------------------------------------------- hero
+# hero
 def hero(path, name, line1, line2, accent, cells, foot, cta="", alt="", loop=11, size=19):
     """name: the small red label. line1 / line2: the two big lines; `accent` is the last word(s) of
     line 2, set in red italic. cells: the terminal script (see Card.cells). foot: small facts, bottom
@@ -178,7 +162,7 @@ def hero(path, name, line1, line2, accent, cells, foot, cta="", alt="", loop=11,
     write(path, c)
 
 
-# ---------------------------------------------------------------- how it works: three panels
+# how it works: three panels
 def _box(c, px, a, b):
     """The panel frame, with a red outline while its phase (seconds a to b) is running."""
     T = c.T
@@ -291,7 +275,7 @@ def steps(path, panels, alt="", loop=10):
     write(path, c)
 
 
-# ---------------------------------------------------------------- a numbered list with verdicts
+# a numbered list with verdicts
 def rows(path, red, rest, items, alt="", loop=None, size=16.5):
     """items: up to six of (name, example, verdict). verdict "strike" strikes the example out in red,
     "tick" puts a tick after it, "cross" a cross, "" leaves it alone."""
@@ -321,7 +305,7 @@ def rows(path, red, rest, items, alt="", loop=None, size=16.5):
     write(path, c)
 
 
-# ---------------------------------------------------------------- a terminal on its own
+# a terminal on its own
 def terminal(path, red, rest, cells, alt="", loop=12, size=17):
     lines = 1 + max(c[0] for c in cells)
     lh = round(size * 1.6)
@@ -333,7 +317,7 @@ def terminal(path, red, rest, cells, alt="", loop=12, size=17):
     write(path, c)
 
 
-# ---------------------------------------------------------------- real images side by side
+# real images side by side
 def shots(path, red, rest, items, alt="", aspect=0.72, pixelated=False, loop=10, fit="slice"):
     """items: two to four of (image file, NAME, "Short sentence.", "small note"). The images are real
     output of the tool, embedded as they are. pixelated=True keeps enlarged pixels sharp. fit="meet" shows the whole image

@@ -1,4 +1,4 @@
-# Builds frames/now-playing.svg (banners.py draws the open-source cards): animated SVG cards (SMIL only, no script), fonts embedded as subsets.
+# ULTRAMARINE waveform and cover.
 import base64, json, html
 from toolkit import cut
 B=lambda p: base64.b64encode(open(p,'rb').read()).decode()
@@ -9,7 +9,6 @@ def ticks(c):
     return ''.join(f'<path d="{d}" stroke="{c}" fill="none" stroke-width="1"/>' for d in (
       f"M{o} {o+s}V{o}H{o+s}",f"M{W-o-s} {o}H{W-o}V{o+s}",f"M{o} {H-o-s}V{H-o}H{o+s}",f"M{W-o-s} {H-o}H{W-o}V{H-o-s}"))
 
-# ---- music: ULTRAMARINE, real peaks from tetraxp.com src/data/waveforms.json
 wf=json.load(open('/home/tetra/projects/tetraxp/src/data/waveforms.json'))['ultramarine']
 peaks=wf['peaks']; dur=wf['duration']; N=64
 bars=[max(peaks[int(i*len(peaks)/N):int((i+1)*len(peaks)/N)] or [0]) for i in range(N)]

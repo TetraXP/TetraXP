@@ -1,11 +1,8 @@
-// Records the real components on ui.xprmts.com (dark, previews paused) while the page's own Corners
-// slider and accent swatches change. Writes ui/<accent>-<corners>-{wall,corners,accent}.png at 2x and
-// ui/states.json (the order and timing of the loop). render-ui.mjs lays them into panels.html#ui.
+// Capture the gallery at each accent and corner setting for render-ui.mjs.
 import { open } from '/home/tetra/projects/qa-kit/index.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 const out = `${process.cwd()}/ui`; mkdirSync(out, { recursive: true });
 const range = (a, b, s) => { const r = []; for (let v = a; s > 0 ? v <= b : v >= b; v += s) r.push(v); return r; };
-// [accent value on the site, its name, corner sizes in order]; the first and last of each run are held
 const RUNS = [['blue', 'Iris', range(12, 28, 2)], ['berry', 'Persimmon', range(28, 0, -2)], ['teal', 'Yuzu', range(0, 12, 2)]];
 const qa = await open({ viewport: { width: 1280, height: 1300 }, label: 'gh-ui', context: { deviceScaleFactor: 2 } });
 try {

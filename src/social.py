@@ -1,7 +1,4 @@
-# Builds social/<repo>.png: the 1280x640 picture GitHub shows when a repo link is shared (X, Discord,
-# Slack). Same words and real output as the profile cards (TOOLS in tools.py), laid out for 2:1 and
-# drawn still, with the terminal finished. Upload by hand: repo Settings → Social preview.
-#   uv run --with fonttools --with brotli python social.py
+# Run with uv run --with fonttools --with brotli python social.py
 import html, os, subprocess
 from toolkit import cut
 from tools import TOOLS

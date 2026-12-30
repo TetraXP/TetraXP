@@ -1,4 +1,4 @@
-// Renders social/<repo>.svg to social/<repo>.png at 1280x640 in Chromium, then drops the svg.
+// Render the social preview SVGs at 1280 by 640.
 import puppeteer from '/home/tetra/code/node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js';
 import { unlinkSync } from 'node:fs';
 const [dir, ...repos] = process.argv.slice(2);

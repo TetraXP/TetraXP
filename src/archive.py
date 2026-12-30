@@ -1,6 +1,4 @@
-# Builds frames/archive-reel.svg: a film strip of 22 works sampled evenly across the archive (2020 to now),
-# each at its true aspect ratio (never cropped), scrolling on a seamless SMIL loop. No script.
-# Inputs: archive/pick.json + archive/<slug>.jpg (made by build.sh from tetraxp.com thumbnails).
+# Rebuild the reel from archive/pick.json and its JPEG thumbnails.
 import base64, json
 B=lambda p: base64.b64encode(open(p,'rb').read()).decode()
 pick=json.load(open('archive/pick.json'))
@@ -20,7 +18,6 @@ def strip(dx):
     return ''.join(out), x-dx
 
 one,setw=strip(0)
-# each set is drawn once per copy; the strip images are embedded once and reused with <use>
 dur=round(setw/SPEED,1)
 copies=2+W//setw
 svg=f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="The archive: {total['count']} works, {total['first']} to {total['last']}">

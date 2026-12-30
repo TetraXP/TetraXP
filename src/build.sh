@@ -9,8 +9,7 @@ M=${MEDIA:-/home/tetra/projects/xprmts-studio/public/assets/studio/media}
 TX=${TETRAXP:-/home/tetra/projects/tetraxp}
 PY=${PY:-$HOME/.venvs/media/bin/python}
 node render.mjs hero,postertx,pxp,pst   # the type in panels.html, as ov-<panel>.png
-# Video frames go out as PNGs and pack.py packs them with every frame a keyframe: ffmpeg's libwebp_anim
-# and libwebp's default frame diffing both smear lossy frames into 8px blocks.
+# Use full keyframes to avoid WebP block artifacts.
 # title card 1280x540: panel, picture, source, start, seconds, height
 mk(){ local n=$1 out=$2 src=$3 ss=$4 d=$5 H=$6 cy=${7:-'(ih-oh)/2'}; local fo t; fo=$("$PY" -c "print($d-0.4)"); t=$(mktemp -d)
   ffmpeg -v error -y -ss "$ss" -t "$d" -i "$M/$src" -i "ov-$n.png" -filter_complex "[0:v]fps=20,scale=1280:-2:flags=lanczos,scale=w='max(1280,iw)':h='max($H,ih)':force_original_aspect_ratio=increase,crop=1280:$H:0:$cy,eq=saturation=1.08,fade=t=in:st=0:d=0.4,fade=t=out:st=$fo:d=0.4[v];[v][1:v]overlay=0:0" "$t/f%03d.png"
@@ -25,8 +24,7 @@ pm(){ local n=$1 out=$2 src=$3 ss=$4 d=$5 crop=$6; local fo t; fo=$("$PY" -c "pr
 pm postertx poster-archive hero-tx4-m720.mp4 4.0 4.7 720:960:0:70
 pm pxp poster-prints xp4-60-w960.mp4 2.9 2.4 450:600:255:0
 pm pst poster-studio hero-xp3-m720.mp4 0 5 720:960:0:0
-# XPRMTS UI 1280x540: the real components, recorded on ui.xprmts.com while its own controls retune them.
-# UI=keep reuses the recording in ui/ (the live site is not opened again).
+# Set UI=keep to reuse the previous capture.
 [ "${UI:-}" = keep ] && [ -f ui/states.json ] || node capture-ui.mjs
 node render-ui.mjs
 "$PY" pack.py ../frames/xprmts-ui.webp flat ui/states.json ui/f*.png; echo "xprmts-ui $(du -k ../frames/xprmts-ui.webp | cut -f1)KB"

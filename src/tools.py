@@ -1,7 +1,4 @@
-# The words and real output on the repos' GitHub preview images (social.py). The profile banners are
-# in banners.py.
-# (frame, repo, number, line one, accent, footer, terminal lines, red words, alt). social.py draws
-# each repo's GitHub preview image from the same entries.
+# Preview fields are consumed by social.py.
 TOOLS = [
     ("scan", "live-scan", "04", "Watch it", "read.", "LIVE-SCAN",
          ["$ scan iana.org",
