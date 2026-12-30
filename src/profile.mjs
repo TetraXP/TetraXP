@@ -11,10 +11,6 @@ function save(name, title, width, height, content, motion = '') {
 <title>${title}</title>
 <style>
 text { font-family: Arial, Helvetica, sans-serif; fill: #faf9f6 }
-@media (max-width: 225px) {
-  .caption { display: none }
-  .name { transform: translateY(18px); font-size: 59px }
-}
 @media (prefers-reduced-motion: no-preference) { ${motion} }
 </style>
 <rect width="100%" height="100%" fill="#09090b"/>
@@ -41,13 +37,19 @@ function masthead() {
 }
 
 function banner(name, title, caption, visual, motion = '') {
-  save(name, title + ' / ' + caption, 640, 192,
+  for (const compact of [false, true]) {
+    const filename = compact ? name + '-small' : name;
+    const label = compact
+      ? `<text x="20" y="113" font-size="59" font-weight="700" letter-spacing="-3">${title}</text>`
+      : `<text x="26" y="92" font-size="55" font-weight="700" letter-spacing="-3">${title}</text>
+<text x="28" y="137" font-size="30" letter-spacing="-0.9" style="fill:#cccad0">${caption}</text>`;
+    save(filename, title + ' / ' + caption, 640, 192,
     `<svg x="4" y="4" width="632" height="184" viewBox="0 0 632 184" overflow="hidden">
 <rect width="632" height="184" fill="#101014"/>
 ${visual}
-<text class="name" x="26" y="92" font-size="55" font-weight="700" letter-spacing="-3">${title}</text>
-<text class="caption" x="28" y="137" font-size="30" letter-spacing="-0.9" style="fill:#cccad0">${caption}</text>
+${label}
 </svg>`, motion);
+  }
 }
 
 function cover(index) {

@@ -2,10 +2,6 @@
 <title>TetraLatency / API latency tests</title>
 <style>
 text { font-family: Arial, Helvetica, sans-serif; fill: #faf9f6 }
-@media (max-width: 225px) {
-  .caption { display: none }
-  .name { transform: translateY(18px); font-size: 59px }
-}
 @media (prefers-reduced-motion: no-preference) { path {transform-origin: 0 166px;animation: sweep 3.2s ease-in-out infinite alternate} @keyframes sweep {to {transform: scaleY(.38)}} }
 </style>
 <rect width="100%" height="100%" fill="#09090b"/>
@@ -43,7 +39,7 @@ text { font-family: Arial, Helvetica, sans-serif; fill: #faf9f6 }
 <path d="M619.6 166v-30.9" style="animation-delay:-2.552s"/>
 <path d="M628.0 166v-28.2" style="animation-delay:-2.640s"/>
 <path d="M636.4 166v-26.2" style="animation-delay:-2.728s"/></g>
-<text class="name" x="26" y="92" font-size="55" font-weight="700" letter-spacing="-3">TetraLatency</text>
-<text class="caption" x="28" y="137" font-size="30" letter-spacing="-0.9" style="fill:#cccad0">API latency tests</text>
+<text x="26" y="92" font-size="55" font-weight="700" letter-spacing="-3">TetraLatency</text>
+<text x="28" y="137" font-size="30" letter-spacing="-0.9" style="fill:#cccad0">API latency tests</text>
 </svg>
 </svg>
