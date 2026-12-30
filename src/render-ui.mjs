@@ -1,5 +1,4 @@
-// Render the gallery states recorded by capture-ui.mjs.
-import { open } from '/home/tetra/projects/qa-kit/index.mjs';
+import { open } from './qa.mjs';
 import { readFileSync } from 'node:fs';
 const dir = process.cwd(), { states, count } = JSON.parse(readFileSync(`${dir}/ui/states.json`, 'utf8'));
 const only = process.argv[2];

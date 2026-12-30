@@ -1,4 +1,4 @@
-import { open } from '/home/tetra/projects/qa-kit/index.mjs';
+import { open } from './qa.mjs';
 const dir = process.cwd();
 const qa = await open({ viewport: { width: 1280, height: 800 }, label: 'gh-panels' });
 try {

@@ -1,8 +1,7 @@
-// Render the social preview SVGs at 1280 by 640.
-import puppeteer from '/home/tetra/code/node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js';
+import puppeteer from 'puppeteer-core';
 import { unlinkSync } from 'node:fs';
 const [dir, ...repos] = process.argv.slice(2);
-const b = await puppeteer.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox'] });
+const b = await puppeteer.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: ['--no-sandbox'] });
 const p = await b.newPage(); await p.setViewport({ width: 1280, height: 640 });
 for (const r of repos) {
   await p.goto(`file://${dir}/${r}.svg`); await p.evaluate(() => document.fonts.ready);

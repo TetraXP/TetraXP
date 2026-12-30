@@ -1,5 +1,5 @@
-# ULTRAMARINE waveform and cover.
-import base64, json, html
+import base64, json, os
+from pathlib import Path
 from toolkit import cut
 B=lambda p: base64.b64encode(open(p,'rb').read()).decode()
 F=lambda fam,f,style='normal': f"@font-face{{font-family:'{fam}';font-style:{style};src:url(data:font/woff2;base64,{B('svgfonts/'+f)}) format('woff2')}}"
@@ -9,7 +9,8 @@ def ticks(c):
     return ''.join(f'<path d="{d}" stroke="{c}" fill="none" stroke-width="1"/>' for d in (
       f"M{o} {o+s}V{o}H{o+s}",f"M{W-o-s} {o}H{W-o}V{o+s}",f"M{o} {H-o-s}V{H-o}H{o+s}",f"M{W-o-s} {H-o}H{W-o}V{H-o-s}"))
 
-wf=json.load(open('/home/tetra/projects/tetraxp/src/data/waveforms.json'))['ultramarine']
+archive = Path(os.environ.get("TETRAXP", Path.home() / "projects/tetraxp"))
+wf = json.loads((archive / "src/data/waveforms.json").read_text(encoding="utf-8"))["ultramarine"]
 peaks=wf['peaks']; dur=wf['duration']; N=64
 bars=[max(peaks[int(i*len(peaks)/N):int((i+1)*len(peaks)/N)] or [0]) for i in range(N)]
 x0,x1,yb,hmax=200,608,166,58; step=(x1-x0)/N; bw=step*0.56
@@ -35,6 +36,6 @@ music=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
 <text x="198" y="186" class="m" style="font-size:10px">TETRA · PROD. JOVEN</text>
 <text x="608" y="186" class="m" style="font-size:10px;fill:#ece6da" text-anchor="end">LISTEN ↗</text>
 </svg>'''
-open('../frames/now-playing.svg','w').write(music)
+Path('../frames/now-playing.svg').write_text(music, encoding='utf-8')
 
 print('ok', len(music)//1024, 'KB')

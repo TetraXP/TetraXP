@@ -36,5 +36,5 @@ text{{font-family:'GM',monospace}} .h{{font-size:11px;letter-spacing:.24em;fill:
 {''.join(f'<use href="#set" xlink:href="#set" x="{k*setw}"/>' for k in range(copies))}</g>
 <rect y="46" width="{W}" height="{H-46}" fill="url(#fade)"/>
 </svg>'''
-open('../frames/archive-reel.svg','w').write(svg)
+open('../frames/archive-reel.svg', 'w', encoding='utf-8').write(svg)
 print('archive-reel.svg', len(svg)//1024, 'KB, set', setw, 'px, loop', dur, 's')

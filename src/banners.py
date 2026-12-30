@@ -3,10 +3,10 @@ import base64, html, io, os
 from PIL import Image
 from toolkit import cut, glyph
 
-TX = os.environ.get("TETRAXP", "/home/tetra/projects/tetraxp")
+TX = os.environ.get("TETRAXP", os.path.expanduser("~/projects/tetraxp"))
 W, H, RED, BG = 640, 200, "#E63946", "#0A0A0B"
-SCAN, FACTS, FETCH = 31, 26, 33   # headline sizes: each fits its own layout
-NAMES = ("scan-site", "facts-find", "fetch-safe")   # new names when the pictures change: GitHub keeps the old ones cached
+SCAN, FACTS, FETCH = 31, 26, 33
+NAMES = ("scan-site", "facts-find", "fetch-safe")  # Rename changed banners to bypass GitHub’s image cache.
 BONE = "rgb(246 243 238/{})".format
 
 
@@ -69,7 +69,7 @@ def mark(x, y, ok):
     return f'<path d="{d}" stroke="{c}" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
 
 
-def scan():       # DROWNED IN MY ANGUISH: the eye reads a site, left to right, and the findings light up
+def scan():
     b = B(); T = 5
     b.defs = fade("g", ((.375, 1), (.58, .2), (.7, 0))) + fade("g2", ((.5, 0), (.78, .85), (1, .95)), 0, 1) + '<linearGradient id="bm"><stop offset="0" stop-color="#E63946" stop-opacity="0"/><stop offset="1" stop-color="#E63946" stop-opacity=".55"/></linearGradient>'
     b.body += [art("DROWNED IN MY ANGUISH", 236, -168, 410),
@@ -83,7 +83,7 @@ def scan():       # DROWNED IN MY ANGUISH: the eye reads a site, left to right, 
     b.save(NAMES[0], "Homepage report for iana.org showing HTTPS, a viewport tag, page size and timing. Over DROWNED IN MY ANGUISH by Tetra.")
 
 
-def facts():      # The Truth Is So Clear: one true price, and the page that disagrees with it
+def facts():
     b = B(); T = 5; X = 262
     b.defs = fade("g", ((.2, 0), (.42, 1)))
     b.body += [art("The Truth Is So Clear", -14, -96, 290), f'<rect width="{W}" height="{H}" fill="url(#g)"/>']
@@ -96,7 +96,7 @@ def facts():      # The Truth Is So Clear: one true price, and the page that dis
     b.save(NAMES[1], "facts compares $18 in the config with $15 in the FAQ. Over The Truth Is So Clear by Tetra.")
 
 
-def fetch():      # Lonesome Corridors, centred: one link walks in, the rest are turned away
+def fetch():
     b = B(); T = 5
     b.defs = fade("g", ((0, .9), (.34, .72), (.47, 0), (.53, 0), (.66, .72), (1, .9)))
     b.body += [art("Lonesome Corridors", 0, -610, W), f'<rect width="{W}" height="{H}" fill="url(#g)"/>']

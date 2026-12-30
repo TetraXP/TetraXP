@@ -1,11 +1,18 @@
 # Profile artwork
 
-The strip links to the archive. Each small banner links directly to a repository, a build breakdown, or a site. Keep the name and one short description legible at half a phone’s width. Give the work room. Skip the sales pitch.
+The top strip links to the archive. Each banner below it links to a project or its build notes. At half a phone screen wide, the compact banners show just the project names.
 
-Use the original collages for the archive, shop, and studio. Draw on the software itself for the other banners. The bars and waveforms illustrate each tool’s purpose. Use measured data for benchmarks. Keep controls and essential text outside moving elements.
+Use original collages for the archive, shop and studio. The bars and waveforms on the software banners are illustrations. Use measured data for benchmarks.
 
-Run `node src/profile.mjs` from the repository root to rebuild the SVGs from `frames/archive-reel.svg`. No package install, browser, or network access is required. The older WebP posters have their own build in `src/build.sh`.
+## Current profile
 
-Check the actual profile at phone and desktop widths. Confirm every image has a descriptive link, every destination is public, and the first frame works with reduced motion. Explain constraints in code comments only when the implementation leaves them unclear.
+Run `node src/profile.mjs` from the repository root. It reads the 22 images embedded in `frames/archive-reel.svg` and writes the strip and both sizes of each banner. It needs no packages or network access.
 
-The files under `social/` and the old `scan-site.svg` are historical artwork. Keep private projects out of public preview builds. Before adding a tool, check its default branch, run the example and compare the output with the caption. A test count or timing from an old screenshot can go stale.
+Check the links, alt text and first frame at phone and desktop widths with reduced motion enabled. Before linking a new tool, check that its repository is public and run its example against the default branch.
+
+## Older artwork
+
+The WebP posters, `frames/scan-site.svg` and `social/` previews are separate from the current profile. The legacy builds use local inputs that aren't included here.
+
+- `src/build.sh` rebuilds the posters and archive reel. Set `MEDIA` to the video directory, `TETRAXP` to the archive checkout and `QA_KIT` to the directory containing a Playwright helper that exports `open()` from `index.mjs`. The build uses Node, Chromium, FFmpeg and a Python interpreter with Pillow, fonttools and brotli. Set `PY` to that interpreter. The poster build loads Google Fonts and captures the live UI gallery.
+- For repository previews, run `uv run --with fonttools --with brotli python social.py` from `src/` with `puppeteer-core` available to Node. Set `CHROMIUM` if the executable lives outside `/usr/bin/chromium`.

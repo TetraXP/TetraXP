@@ -1,13 +1,11 @@
 #!/usr/bin/env bash
 # Legacy WebP posters and archive reel. Use profile.mjs for the current profile.
-# Needs ffmpeg, node (qa-kit Chromium) and ~/.venvs/media/bin/python with Pillow, fonttools and brotli.
 set -euo pipefail
 cd "$(dirname "$0")"
-M=${MEDIA:-/home/tetra/projects/xprmts-studio/public/assets/studio/media}
-TX=${TETRAXP:-/home/tetra/projects/tetraxp}
+M=${MEDIA:-$HOME/projects/xprmts-studio/public/assets/studio/media}
+export TETRAXP=${TETRAXP:-$HOME/projects/tetraxp}
 PY=${PY:-$HOME/.venvs/media/bin/python}
 node render.mjs hero,postertx,pxp,pst   # the type in panels.html, as ov-<panel>.png
-# Use full keyframes to avoid WebP block artifacts.
 # title card 1280x540: panel, picture, source, start, seconds, height
 mk(){ local n=$1 out=$2 src=$3 ss=$4 d=$5 H=$6 cy=${7:-'(ih-oh)/2'}; local fo t; fo=$("$PY" -c "print($d-0.4)"); t=$(mktemp -d)
   ffmpeg -v error -y -ss "$ss" -t "$d" -i "$M/$src" -i "ov-$n.png" -filter_complex "[0:v]fps=20,scale=1280:-2:flags=lanczos,scale=w='max(1280,iw)':h='max($H,ih)':force_original_aspect_ratio=increase,crop=1280:$H:0:$cy,eq=saturation=1.08,fade=t=in:st=0:d=0.4,fade=t=out:st=$fo:d=0.4[v];[v][1:v]overlay=0:0" "$t/f%03d.png"
@@ -32,8 +30,8 @@ mkdir -p archive
 node -e '
 const a=require(process.argv[1]+"/src/data/works.json").slice().sort((x,y)=>x.date<y.date?-1:1), n=22, y=a.map(w=>w.year), fs=require("fs");
 const pick=[...Array(n)].map((_,i)=>a[Math.round(i*(a.length-1)/(n-1))]).map(w=>({slug:w.slug,title:w.title,year:w.year,w:w.width,h:w.height,md:decodeURIComponent(w.md.split("?")[0])}));
-fs.writeFileSync("archive/pick.json",JSON.stringify(pick)); fs.writeFileSync("archive/total.json",JSON.stringify({count:a.length,first:Math.min(...y),last:Math.max(...y)}));' "$TX"
-"$PY" - "$TX" <<'E'
+fs.writeFileSync("archive/pick.json",JSON.stringify(pick)); fs.writeFileSync("archive/total.json",JSON.stringify({count:a.length,first:Math.min(...y),last:Math.max(...y)}));' "$TETRAXP"
+"$PY" - "$TETRAXP" <<'E'
 import json, sys
 from PIL import Image
 for w in json.load(open("archive/pick.json")):
@@ -41,6 +39,4 @@ for w in json.load(open("archive/pick.json")):
     im.resize((round(im.width * 240 / im.height), 240), Image.LANCZOS).save(f"archive/{w['slug']}.jpg", quality=72, optimize=True)
 E
 "$PY" archive.py   # frames/archive-reel.svg
-# Repo link previews (social/*.png, uploaded by hand in each repo: Settings → Social preview):
-#   (cd src && uv run --with fonttools --with brotli python social.py)
 rm -f ov-*.png ui/f*.png ui/look.png

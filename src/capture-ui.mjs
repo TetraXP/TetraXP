@@ -1,5 +1,4 @@
-// Capture the gallery at each accent and corner setting for render-ui.mjs.
-import { open } from '/home/tetra/projects/qa-kit/index.mjs';
+import { open } from './qa.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 const out = `${process.cwd()}/ui`; mkdirSync(out, { recursive: true });
 const range = (a, b, s) => { const r = []; for (let v = a; s > 0 ? v <= b : v >= b; v += s) r.push(v); return r; };
