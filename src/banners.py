@@ -55,7 +55,7 @@ class B:
         css = face("HD", cut("d", s.used["d"])) + face("JBM", cut("m", s.used["m"]))
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{html.escape(alt)}"><style>{css}</style>'
                f'<defs>{s.defs}<clipPath id="all"><rect width="{W}" height="{H}"/></clipPath></defs><g clip-path="url(#all)"><rect width="{W}" height="{H}" fill="{BG}"/>{"".join(s.body)}{ticks()}</g></svg>')
-        open(f"../frames/{name}.svg", "w").write(svg); print(name, len(svg) // 1024, "KB")
+        open(f"../frames/{name}.svg", "w", encoding="utf-8").write(svg); print(name, len(svg) // 1024, "KB")
 
 
 def pop(i, n, T, base=.65):

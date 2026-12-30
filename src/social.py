@@ -42,5 +42,5 @@ text{{font-family:'JBM',monospace;font-size:{fs}px}} .l{{font-size:19px;letter-s
 
 os.makedirs(OUT, exist_ok=True)
 for repo, line1, accent, lines, reds in TOOLS:
-    open(f"{OUT}/{repo}.svg", "w").write(preview(repo, line1, accent, lines, reds))
+    open(f"{OUT}/{repo}.svg", "w", encoding="utf-8").write(preview(repo, line1, accent, lines, reds))
 subprocess.run(["node", "render-social.mjs", OUT] + [t[0] for t in TOOLS], check=True)

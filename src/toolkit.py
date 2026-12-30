@@ -136,7 +136,7 @@ def cut(font, chars):
 
 def write(path, card):
     data = card.svg({k: cut(k, v) for k, v in card.used.items() if v})
-    open(path, "w").write(data)
+    open(path, "w", encoding="utf-8").write(data)
     print(f"{os.path.basename(path)} {len(data) // 1024} KB")
 
 
