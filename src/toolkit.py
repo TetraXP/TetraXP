@@ -103,7 +103,7 @@ class Card:
 
     def header(self, red, rest="", y=50):
         self.add(f'<text x="32" y="{y}" class="l" fill="{bone(.6)}" xml:space="preserve"><tspan fill="{RED}">{self.reg("m", red)}</tspan>'
-                 f'{self.reg("m", ("  —  " + rest) if rest else "")}</text>')
+                 f'{self.reg("m", ("     " + rest) if rest else "")}</text>')
 
     def svg(self, fonts):
         o, s, H = 10, 14, self.h
@@ -265,7 +265,7 @@ def steps(path, panels, alt="", loop=10):
         _box(c, px, a, b)
         fn, args = (icon[0], icon[1:]) if isinstance(icon, tuple) else (icon, ())
         (ICONS[fn] if isinstance(fn, str) else fn)(c, px, a, b, *args)
-        c.add(f'<text x="{px}" y="208" class="l" fill="{bone(.6)}" xml:space="preserve"><tspan fill="{RED}">{c.reg("m", f"0{k + 1}")}</tspan>{c.reg("m", "  —  " + name.upper())}</text>',
+        c.add(f'<text x="{px}" y="208" class="l" fill="{bone(.6)}" xml:space="preserve"><tspan fill="{RED}">{c.reg("m", f"0{k + 1}")}</tspan>{c.reg("m", "     " + name.upper())}</text>',
               f'<text x="{px - 1}" y="242" class="s" font-size="23.5" fill="{bone()}">{c.reg("s", line)}</text>')
         if k < 2:
             c.add(f'<path d="M{px + 207} 106.5h14m-5-4l5 4l-5 4" stroke="{bone(.45)}" fill="none"/>')
@@ -332,7 +332,7 @@ def shots(path, red, rest, items, alt="", aspect=0.72, pixelated=False, loop=10,
               f'<g opacity="0"><image href="data:{mime[img.rsplit(".", 1)[-1].lower()]};base64,{data}" x="{x:.1f}" y="74" width="{w:.1f}" height="{h}" '
               f'preserveAspectRatio="xMidYMid {fit}" clip-path="url(#{cid})"{style}/>{c.appear(0.5 + 1.2 * k)}</g>',
               f'<rect x="{x + .5:.1f}" y="74.5" width="{w - 1:.1f}" height="{h - 1}" fill="none" stroke="{bone(.16)}"/>',
-              f'<text x="{x:.1f}" y="{74 + h + 30}" class="l" fill="{bone(.6)}" xml:space="preserve"><tspan fill="{RED}">{c.reg("m", f"0{k + 1}")}</tspan>{c.reg("m", ("  —  " if n < 4 else "  ") + name.upper())}</text>',
+              f'<text x="{x:.1f}" y="{74 + h + 30}" class="l" fill="{bone(.6)}" xml:space="preserve"><tspan fill="{RED}">{c.reg("m", f"0{k + 1}")}</tspan>{c.reg("m", ("     " if n < 4 else "  ") + name.upper())}</text>',
               f'<text x="{x - 1:.1f}" y="{74 + h + 62}" class="s" font-size="{23.5 if n < 4 else 20}" fill="{bone()}">{c.reg("s", line)}</text>',
               c.mono(x, 74 + h + 84, note, 13 if n < 4 else 11.5, bone(.6)))
     write(path, c)
