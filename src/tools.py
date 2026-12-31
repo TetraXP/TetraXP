@@ -1,5 +1,25 @@
-# Repository, headline lines, terminal output and highlighted strings.
 TOOLS = [
+    ("rollcheck", "Deploy", "checks",
+     ["TestRolloutOverHTTP",
+      "Fresh page                 PASS",
+      "Tab opened before deploy",
+      "  /before-01234567.js      HTTP 404"],
+     ["HTTP 404"]),
+
+    ("TetraLatency", "API", "latency",
+     ["$ tlate --demo",
+      "groq/example-small          138 ms",
+      "cerebras/example-small      221 ms",
+      "cohere/example-chat        timeout",
+      "Simulated measurements"],
+     ["138 ms", "timeout"]),
+
+    ("safe-fetch", "HTTP", "limits",
+     ["$ node example.mjs",
+      "200 https://example.com/docs",
+      "redirects=1 bytes=5 truncated=true"],
+     ["bytes=5", "truncated=true"]),
+
     ("facts", "Shop", "checks",
      ["$ facts check",
       "starting-price",
@@ -8,9 +28,19 @@ TOOLS = [
       "3 problems found. 6 statements agree."],
      ['"15"', "3 problems"]),
 
-    ("safe-fetch", "HTTP", "limits",
-     ["$ node example.mjs",
-      "200 https://example.com/docs",
-      "redirects=1 bytes=5 truncated=true"],
-     ["bytes=5", "truncated=true"]),
+    ("TetraKey", "Musical", "keys",
+     ["Key            Camelot     Open Key",
+      "C Major          8B           1d",
+      "A Minor          8A           1m",
+      "G Major          9B           2d",
+      "E Minor          9A           2m"],
+     ["1d", "1m", "2d", "2m"]),
+
+    ("TetraXP", "Code", "and art",
+     ["Selected projects",
+      "rollcheck                 Go",
+      "TetraLatency              Python",
+      "XPRMTS UI                 TypeScript",
+      "TetraKey                  Electron"],
+     ["rollcheck", "TetraLatency", "XPRMTS UI", "TetraKey"]),
 ]

@@ -1,4 +1,3 @@
-# Run with uv run --with fonttools --with brotli python social.py
 import html, os, subprocess
 from toolkit import cut
 from tools import TOOLS
@@ -13,7 +12,8 @@ def ticks(c, s=28, o=28):
 
 
 def preview(repo, line1, accent, lines, reds):
-    label, foot = f"TETRA  /  {repo.upper()}", f"github.com/TetraXP/{repo}"
+    label = "TETRA" if repo == "TetraXP" else f"TETRA  /  {repo.upper()}"
+    foot = "github.com/TetraXP" if repo == "TetraXP" else f"github.com/TetraXP/{repo}"
     mono = cut("m", set("".join(lines) + label + foot))
     face = lambda n, b, st="normal": f"@font-face{{font-family:'{n}';font-style:{st};src:url(data:font/woff2;base64,{b}) format('woff2')}}"
     bx, by, bw, lh, fs = 640, 150, 572, 54, 21
